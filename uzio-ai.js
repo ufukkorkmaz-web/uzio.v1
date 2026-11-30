@@ -29,26 +29,17 @@
     /* ---------- the basics ---------- */
     { id: 'about', t: T('What is Uzio?', 'Uzio nedir?', 'Qu’est-ce qu’Uzio ?', 'Was ist Uzio?'), w: 1.1,
       k: ['uzio', 'what is uzio', 'who are you', 'what is this', 'what is this site', 'what is this website', 'game master', 'nedir', 'nesin', 'kimsin', 'hakkinda', 'qu est ce', 'qui es tu', 'c est quoi', 'was ist', 'wer bist du', 'uber'],
-      a: T('**Uzio** is a game hub with an AI game master. You play fast rounds, chase high scores, keep streaks alive, earn XP and coins, and unlock perks. The site has four tabs: **Home**, **Play**, **Watch**, **Perks**, plus **Uzio AI**, where I can build challenges around you.',
-           '**Uzio**, yapay zekâ oyun ustası olan bir oyun merkezi. Hızlı turlar oynar, rekor kırar, serini korur, XP ve jeton kazanır, avantajların kilidini açarsın. Sitede **Ana Sayfa**, **Oyna**, **İzle**, **Avantajlar** ve sana göre meydan okumalar kurduğum **Uzio AI** sekmeleri var.',
-           '**Uzio** est un hub de jeu avec un maître du jeu IA. Tu enchaînes des manches rapides, bats des records, gardes ta série, gagnes des XP et des pièces, et débloques des avantages. Le site a quatre onglets : **Accueil**, **Jouer**, **Regarder**, **Avantages**, plus **Uzio AI** où je crée des défis pour toi.',
-           '**Uzio** ist ein Game-Hub mit einem KI-Spielleiter. Du spielst schnelle Runden, jagst Highscores, hältst deine Serie, sammelst XP und Münzen und schaltest Extras frei. Die Seite hat die Tabs **Start**, **Spielen**, **Ansehen**, **Extras** und **Uzio AI**, wo ich Challenges für dich baue.'),
+      a: T("Uzio is a place to play short games, beat your records and try challenges I come up with. I’m Uzio, by the way. Have a look at **Play** or ask me for a challenge.", "Uzio kısa oyunlar oynayabileceğin, rekorlarını kırabileceğin ve hazırladığım görevleri deneyebileceğin bir yer. Bu arada ben Uzio. **Oyna** bölümüne göz at ya da benden bir görev iste.", "Uzio, c’est un endroit pour jouer, battre tes records et essayer les défis que je te prépare. Au fait, moi c’est Uzio. Va dans **Jouer** ou demande-moi un défi.", "Bei Uzio kannst du kurze Spiele spielen, Rekorde knacken und meine Challenges ausprobieren. Ich bin übrigens Uzio. Schau bei **Spielen** vorbei oder frag mich nach einer Challenge."),
       go: ['play'], rel: ['can', 'tabs', 'how'] },
 
     { id: 'can', t: T('What can you do?', 'Neler yapabilirsin?', 'Que sais-tu faire ?', 'Was kannst du?'),
       k: ['what can you do', 'help', 'capabilities', 'features', 'abilities', 'what do you know', 'neler yapabilirsin', 'ne yapabilirsin', 'yardim', 'que sais tu faire', 'aide', 'was kannst du', 'hilfe', 'kannst du'],
-      a: T('I know everything on this site: every game mode, the video drops, the perk shop and its prices, XP, levels, coins, streaks, quests, events, languages, the menu and how your profile works. I can also **invent a challenge** for you on the spot. Try “give me a hard challenge”. I can also **open any tab** for you: just say “open Watch”. You can even tap 🎤 and talk to me.',
-           'Bu sitedeki her şeyi biliyorum: tüm oyun modları, video içerikleri, avantaj mağazası ve fiyatları, XP, seviyeler, jetonlar, seriler, görevler, etkinlikler, diller, menü ve profilin nasıl çalıştığı. Ayrıca anında sana **bir meydan okuma** üretebilirim. “Bana zor bir meydan okuma ver” de. İstersen **herhangi bir sekmeyi de açarım**: “İzle’yi aç” demen yeterli. 🎤’a dokunup benimle konuşabilirsin de.',
-           'Je connais tout sur ce site : chaque mode de jeu, les vidéos, la boutique d’avantages et ses prix, les XP, niveaux, pièces, séries, quêtes, événements, langues, le menu et ton profil. Je peux aussi **inventer un défi** sur-le-champ. Essaie « donne-moi un défi difficile ». Je peux aussi **ouvrir n’importe quel onglet** : dis « ouvre Regarder ». Tu peux aussi toucher 🎤 et me parler.',
-           'Ich kenne alles auf dieser Seite: jeden Spielmodus, die Videos, den Perk-Shop samt Preisen, XP, Level, Münzen, Serien, Quests, Events, Sprachen, das Menü und dein Profil. Außerdem kann ich dir sofort **eine Challenge erfinden**. Sag einfach „gib mir eine schwere Challenge“. Ich kann auch **jeden Tab öffnen**: sag „öffne Ansehen“. Du kannst auch auf 🎤 tippen und mit mir sprechen.'),
+      a: T("I can explain the games and rewards, help you find your way around or make up a challenge. Try “give me a hard challenge”. You can type or use the mic.", "Oyunları ve ödülleri anlatabilir, aradığını bulmana yardım edebilir ya da bir görev uydurabilirim. “Bana zor bir görev ver” demeyi dene. Yazabilir veya mikrofonu kullanabilirsin.", "Je peux t’expliquer les jeux et les récompenses, t’aider à trouver une page ou inventer un défi. Essaie « donne-moi un défi difficile ». Tu peux écrire ou utiliser le micro.", "Ich kann dir Spiele und Belohnungen erklären, dir den Weg zeigen oder eine Challenge ausdenken. Versuch mal „gib mir eine schwere Challenge“. Schreib mir oder nutz das Mikro."),
       go: ['uzio-ai'], rel: ['challenge', 'play', 'perks'] },
 
     { id: 'how', t: T('How do I get started?', 'Nasıl başlarım?', 'Comment commencer ?', 'Wie fange ich an?'),
       k: ['get started', 'how to start', 'start', 'begin', 'how does it work', 'how do i play', 'how to play', 'tutorial', 'guide', 'nasil baslarim', 'nasil oynanir', 'baslamak', 'nasil calisir', 'comment commencer', 'comment jouer', 'comment ca marche', 'wie fange', 'wie spiele', 'wie funktioniert', 'anfangen'],
-      a: T('1) Tell me your name and play style in the welcome screen. 2) Open **Play** and pick a mode, or hit **Surprise Me**. 3) Every round earns **XP** and **coins**; finish **daily quests** and keep your **streak** alive. 4) Spend coins in **Perks**, and ask **Uzio AI** whenever you want a custom challenge.',
-           '1) Karşılama ekranında adını ve oyun tarzını söyle. 2) **Oyna** sekmesini aç ve bir mod seç ya da **Surprise Me** de. 3) Her tur **XP** ve **jeton** kazandırır; **günlük görevleri** bitir, **serini** koru. 4) Jetonları **Avantajlar** sekmesinde harca, özel bir meydan okuma için **Uzio AI**’a sor.',
-           '1) Dis-moi ton prénom et ton style de jeu à l’écran d’accueil. 2) Ouvre **Jouer** et choisis un mode, ou **Surprise Me**. 3) Chaque manche rapporte des **XP** et des **pièces** ; termine les **quêtes du jour** et garde ta **série**. 4) Dépense tes pièces dans **Avantages** et demande à **Uzio AI** un défi sur mesure.',
-           '1) Nenne mir im Willkommensbildschirm deinen Namen und Spielstil. 2) Öffne **Spielen** und wähle einen Modus oder **Surprise Me**. 3) Jede Runde bringt **XP** und **Münzen**; erledige **Tagesquests** und halte deine **Serie**. 4) Gib Münzen bei **Extras** aus und frag **Uzio AI** nach einer eigenen Challenge.'),
+      a: T("Start with **Play** and pick a game. Not sure which one? Try **Surprise Me**. The games and rewards are still a preview, but you can already ask me for challenge ideas.", "**Oyna** bölümünden bir oyun seç. Kararsız mısın? **Beni Şaşırt** seçeneğini dene. Oyunlar ve ödüller henüz ön izleme aşamasında ama benden görev fikirleri isteyebilirsin.", "Commence dans **Jouer** et choisis un jeu. Tu hésites ? Essaie le mode surprise. Les jeux et les récompenses sont encore en aperçu, mais je peux déjà te proposer des défis.", "Such dir unter **Spielen** ein Spiel aus. Unentschlossen? Probier den Zufallsmodus. Spiele und Belohnungen sind noch eine Vorschau, aber Challenge-Ideen kann ich dir schon geben."),
       go: ['play'], rel: ['modes', 'quests', 'onboarding'] },
 
     { id: 'tabs', t: T('The tabs', 'Sekmeler', 'Les onglets', 'Die Tabs'),
@@ -62,10 +53,7 @@
     /* ---------- home ---------- */
     { id: 'home', t: T('Home', 'Ana Sayfa', 'Accueil', 'Start'),
       k: ['home', 'hub', 'dashboard', 'main page', 'landing', 'ana sayfa', 'anasayfa', 'accueil', 'start seite', 'startseite', 'enter the game', 'oyuna gir'],
-      a: T('**Home** is your hub. It shows the **Featured mission** (Neon Vault), a **Jump in** row with Play, Perks, Watch and Uzio AI, an **Uzio challenge drop**, your **Daily quests** and the current **Limited-time event**. The very first page (the landing page) says “Meet Uzio. Your game master.” with **Enter the game** and **Quick play**.',
-           '**Ana Sayfa** senin merkezin. **Öne çıkan görev** (Neon Vault), Oyna/Avantajlar/İzle/Uzio AI için **Hemen başla** satırı, bir **Uzio meydan okuma önerisi**, **günlük görevlerin** ve güncel **sınırlı süreli etkinlik** burada. İlk sayfa (açılış) “Uzio ile tanış. Oyun ustan.” der ve **Oyuna gir** ile **Hızlı oyun** butonlarını sunar.',
-           '**Accueil** est ton hub : la **mission à la une** (Neon Vault), une rangée **Jump in** vers Jouer, Avantages, Regarder et Uzio AI, un **défi d’Uzio**, tes **quêtes du jour** et l’**événement limité**. La page d’arrivée affiche « Découvre Uzio » avec **Entrer** et **Jeu rapide**.',
-           '**Start** ist dein Hub: die **Featured Mission** (Neon Vault), eine **Jump in**-Reihe zu Spielen, Extras, Ansehen und Uzio AI, ein **Uzio-Challenge-Drop**, deine **Tagesquests** und das **zeitlich begrenzte Event**. Die Startseite zeigt „Lerne Uzio kennen“ mit **Enter the game** und **Schnelles Spiel**.'),
+      a: T("On **Home**, you’ll find Neon Vault, shortcuts to the other pages, my latest challenge, today’s tasks and the current event.", "**Ana Sayfa**’da Neon Kasa, diğer sayfalara kısayollar, son görev önerim, bugünün görevleri ve güncel etkinlik var.", "Sur **Accueil**, tu trouveras Neon Vault, les raccourcis vers les autres pages, mon dernier défi, les missions du jour et l’événement en cours.", "Auf **Start** findest du Neon Vault, Abkürzungen zu den anderen Seiten, meine aktuelle Challenge, heutige Aufgaben und das laufende Event."),
       go: ['home'], rel: ['mission', 'quests', 'event'] },
 
     { id: 'mission', t: T('Neon Vault mission', 'Neon Vault görevi', 'Mission Neon Vault', 'Neon-Vault-Mission'),
@@ -78,18 +66,12 @@
 
     { id: 'quests', t: T('Daily quests', 'Günlük görevler', 'Quêtes du jour', 'Tagesquests'),
       k: ['daily quest', 'daily quests', 'quest', 'quests', 'daily', 'score hunter', 'combo keeper', 'uzio dare', 'dare', 'task', 'challenge of the day', 'gunluk gorev', 'gorevler', 'gunluk', 'quete', 'quetes', 'quete du jour', 'tagesquest', 'quests', 'taglich', 'aufgabe'],
-      a: T('There are **3 daily quests** (2/3 complete right now): ✅ **Score Hunter** (beat one personal best), ✅ **Combo Keeper** (reach a 5× combo) and ⭕ **Uzio Dare** (complete one AI-generated challenge). Stuck on one? A **Reroll Token** (90 coins) swaps a daily quest instantly.',
-           '**3 günlük görev** var (şu an 2/3 tamam): ✅ **Score Hunter** (bir kişisel rekoru geç), ✅ **Combo Keeper** (5× kombo yap) ve ⭕ **Uzio Dare** (yapay zekânın ürettiği bir meydan okumayı tamamla). Takıldın mı? **Reroll Token** (90 jeton) bir görevi anında değiştirir.',
-           'Il y a **3 quêtes du jour** (2/3 terminées) : ✅ **Score Hunter** (battre un record perso), ✅ **Combo Keeper** (atteindre un combo 5×) et ⭕ **Uzio Dare** (finir un défi généré par l’IA). Bloqué ? Un **Reroll Token** (90 pièces) change une quête.',
-           'Es gibt **3 Tagesquests** (aktuell 2/3 erledigt): ✅ **Score Hunter** (einen persönlichen Rekord schlagen), ✅ **Combo Keeper** (5×-Combo erreichen) und ⭕ **Uzio Dare** (eine KI-Challenge abschließen). Hängst du fest? Ein **Reroll Token** (90 Münzen) tauscht eine Quest sofort.'),
+      a: T("There are three tasks today: beat a personal best, get a 5× combo and finish a challenge from me. The preview shows two of three done.", "Bugün üç görev var: kişisel rekorunu kır, 5× kombo yap ve benden bir görevi tamamla. Ön izlemede üç görevden ikisi tamamlanmış görünüyor.", "Trois missions aujourd’hui : bats un record perso, fais un combo ×5 et termine un de mes défis. L’aperçu en montre deux sur trois terminées.", "Heute gibt es drei Aufgaben: einen eigenen Rekord schlagen, eine 5×-Combo schaffen und eine Challenge von mir abschließen. In der Vorschau sind zwei von drei erledigt."),
       go: ['home'], rel: ['challenge', 'shop', 'event'] },
 
     { id: 'event', t: T('Double XP Hour', 'Çift XP Saati', 'Heure XP double', 'Double-XP-Stunde'),
       k: ['event', 'events', 'double xp', 'double xp hour', 'limited time', 'limited-time', 'timer', 'mystery perk', 'etkinlik', 'cift xp', 'sinirli', 'evenement', 'xp double', 'heure', 'veranstaltung', 'doppelte xp', 'begrenzt'],
-      a: T('The current **limited-time event** is **Double XP Hour**: complete **any three games** before the timer expires to unlock a **mystery perk**. You can jump in from the Home tab with **Enter event**.',
-           'Güncel **sınırlı süreli etkinlik** **Çift XP Saati**: süre dolmadan **herhangi üç oyunu** tamamla ve **gizemli bir avantajın** kilidini aç. Ana Sayfa’dan **Etkinliğe gir** ile katılabilirsin.',
-           'L’**événement limité** actuel est l’**Heure XP double** : termine **trois jeux** avant la fin du minuteur pour débloquer un **avantage mystère**. Rejoins-le depuis Accueil avec **Enter event**.',
-           'Das aktuelle **zeitlich begrenzte Event** ist die **Double-XP-Stunde**: Schließe **drei beliebige Spiele** ab, bevor der Timer abläuft, und schalte einen **Mystery Perk** frei. Starte über **Enter event** auf Start.'),
+      a: T("Double XP Hour is the event shown on Home. The idea is to finish three games before time runs out for a surprise reward. It isn’t playable yet.", "Ana Sayfa’daki etkinlik Çifte XP Saati. Amaç süre dolmadan üç oyun bitirip sürpriz ödül almak. Henüz oynanamıyor.", "L’événement sur Accueil est l’heure XP double. Le principe : terminer trois jeux avant la fin du chrono pour une surprise. Il n’est pas encore jouable.", "Auf Start läuft in der Vorschau die Double-XP-Stunde. Die Idee: drei Spiele vor Ablauf der Zeit beenden und eine Überraschung bekommen. Spielbar ist das noch nicht."),
       go: ['home'], rel: ['xp', 'boost', 'quests'] },
 
     /* ---------- play ---------- */
@@ -237,10 +219,7 @@
     /* ---------- Uzio AI ---------- */
     { id: 'uzioai', t: T('Uzio AI tab', 'Uzio AI sekmesi', 'Onglet Uzio AI', 'Uzio-AI-Tab'),
       k: ['uzio ai', 'ai', 'game master', 'remix', 'create a boss', 'build a quest', 'balance it', 'artificial intelligence', 'yapay zeka', 'oyun ustasi', 'ia', 'maitre du jeu', 'intelligence artificielle', 'ki', 'spielleiter', 'kunstliche intelligenz'],
-      a: T('The **Uzio AI** tab is your game master. It can **invent a challenge**, **remix** two modes, set a **handicap**, **create a boss** with escalating rules, **build a quest** from several games, and **balance** a challenge so it feels fair but exciting. There are quick prompts like “Give me a 2-minute challenge with a huge combo bonus”, plus a **Live modifier** card.',
-           '**Uzio AI** sekmesi oyun ustan. **Meydan okuma icat edebilir**, iki modu **birleştirebilir**, **handikap** koyabilir, giderek zorlaşan bir **boss yaratabilir**, birkaç oyundan **görev zinciri kurabilir** ve bir meydan okumayı adil ama heyecanlı olacak şekilde **dengeleyebilir**. “2 dakikalık, dev kombo bonuslu bir meydan okuma ver” gibi hızlı komutlar ve bir **Canlı değiştirici** kartı var.',
-           'L’onglet **Uzio AI** est ton maître du jeu. Il peut **inventer un défi**, **remixer** deux modes, fixer un **handicap**, **créer un boss** aux règles croissantes, **construire une quête** à partir de plusieurs jeux et **équilibrer** un défi. Il y a des prompts rapides comme « Donne-moi un défi de 2 minutes avec un gros bonus de combo » et une carte **Live modifier**.',
-           'Der **Uzio-AI**-Tab ist dein Spielleiter. Er kann **Challenges erfinden**, zwei Modi **remixen**, ein **Handicap** setzen, einen **Boss** mit steigenden Regeln erschaffen, eine **Quest** aus mehreren Spielen **bauen** und Challenges **ausbalancieren**. Es gibt Quick Prompts wie „Gib mir eine 2-Minuten-Challenge mit riesigem Combo-Bonus“ und eine **Live-Modifier**-Karte.'),
+      a: T("That’s me. I can suggest new rules, combine game ideas or make a challenge easier or harder. Ask me for something ridiculous if you like.", "O benim. Yeni kurallar önerebilir, oyun fikirlerini birleştirebilir ya da bir görevi kolaylaştırıp zorlaştırabilirim. İstersen saçma bir şey de iste.", "C’est moi. Je peux proposer des règles, mélanger des idées de jeux ou rendre un défi plus facile ou plus dur. Tu peux même me demander un truc absurde.", "Das bin ich. Ich kann Regeln vorschlagen, Spielideen kombinieren oder eine Challenge leichter oder schwerer machen. Frag mich ruhig nach etwas Absurdem."),
       go: ['uzio-ai'], rel: ['challenge', 'modifier', 'boss'] },
 
     { id: 'modifier', t: T('Live modifier', 'Canlı değiştirici', 'Live modifier', 'Live-Modifier'),
@@ -456,34 +435,34 @@
   };
 
   var UI = {
-    en: { title: 'Uzio AI', sub: 'Knows everything about Uzio', ph: 'Ask me anything about Uzio…', send: 'Send', close: 'Close', reset: 'New chat', open: 'Open Uzio AI',
-          thinking: 'Uzio is typing', mic: 'Voice input', micStop: 'Stop listening', listening: 'Listening…', speak: 'Speak to Uzio', speakStop: 'Listening… tap to stop', speakNo: 'Voice isn’t supported in this browser',
-          micFile: '⚠️ Voice input doesn’t work when the page is opened as a file on your computer. Put the site online (https) or run it from a local server (localhost), then try again.', micDead: '⚠️ I can’t hear your microphone. Check that the right microphone is selected and allowed for this site (lock icon in the address bar), then tap Speak again.', micBlocked: 'I can’t use the microphone. Allow microphone access for this site in your browser settings, then tap 🎤 again.', micNone: 'I didn’t catch that. Tap 🎤 and try again.', micNoDevice: 'I can’t find a microphone on this device.', micNet: 'Voice input needs an internet connection (your browser’s speech service). You can still type to me.', micErr: 'Voice input hit a snag. You can still type to me.',
-          fallback: 'I only know Uzio, and I couldn’t find that on the site. Here are things I can help with:',
-          greetNamed: 'Hey {n}! 👋 I’m Uzio. I know every corner of this site, and I can invent challenges for you. What are you curious about?',
-          greet: 'Hey! 👋 I’m Uzio. I know every corner of this site, and I can invent challenges for you. What are you curious about?',
-          more: 'Here’s where we can go next:', related: 'You might also like:' },
-    tr: { title: 'Uzio AI', sub: 'Uzio hakkında her şeyi bilir', ph: 'Uzio hakkında her şeyi sor…', send: 'Gönder', close: 'Kapat', reset: 'Yeni sohbet', open: 'Uzio AI’ı aç',
-          thinking: 'Uzio yazıyor', mic: 'Sesli giriş', micStop: 'Dinlemeyi durdur', listening: 'Dinliyorum…', speak: 'Uzio ile konuş', speakStop: 'Dinliyorum… durdurmak için dokun', speakNo: 'Bu tarayıcı sesi desteklemiyor',
-          micFile: '⚠️ Sayfa bilgisayarında dosya olarak açıldığında sesli giriş çalışmaz. Siteyi çevrimiçi (https) yayınla veya yerel sunucudan (localhost) çalıştır, sonra tekrar dene.', micDead: '⚠️ Mikrofonunu duyamıyorum. Doğru mikrofonun seçili ve bu site için izinli olduğunu kontrol et (adres çubuğundaki kilit simgesi), sonra tekrar Konuş’a dokun.', micBlocked: 'Mikrofonu kullanamıyorum. Tarayıcı ayarlarından bu site için mikrofon iznini aç, sonra 🎤’a tekrar dokun.', micNone: 'Seni duyamadım. 🎤’a dokunup tekrar dene.', micNoDevice: 'Bu cihazda mikrofon bulamıyorum.', micNet: 'Sesli giriş internet bağlantısı gerektirir (tarayıcının konuşma servisi). Yine de yazabilirsin.', micErr: 'Sesli girişte bir sorun çıktı. Yine de yazabilirsin.',
-          fallback: 'Ben sadece Uzio’yu biliyorum ve bunu sitede bulamadım. Şunlarda yardımcı olabilirim:',
-          greetNamed: 'Selam {n}! 👋 Ben Uzio. Bu sitenin her köşesini biliyorum ve senin için meydan okumalar icat edebilirim. Neyi merak ediyorsun?',
-          greet: 'Selam! 👋 Ben Uzio. Bu sitenin her köşesini biliyorum ve senin için meydan okumalar icat edebilirim. Neyi merak ediyorsun?',
-          more: 'Şuradan devam edebiliriz:', related: 'Bunlar da ilgini çekebilir:' },
-    fr: { title: 'Uzio AI', sub: 'Sait tout sur Uzio', ph: 'Demande-moi tout sur Uzio…', send: 'Envoyer', close: 'Fermer', reset: 'Nouveau chat', open: 'Ouvrir Uzio AI',
-          thinking: 'Uzio écrit', mic: 'Saisie vocale', micStop: 'Arrêter l’écoute', listening: 'J’écoute…', speak: 'Parler à Uzio', speakStop: 'J’écoute… touche pour arrêter', speakNo: 'La voix n’est pas prise en charge par ce navigateur',
-          micFile: '⚠️ La saisie vocale ne marche pas quand la page est ouverte comme un fichier sur ton ordinateur. Mets le site en ligne (https) ou lance-le depuis un serveur local (localhost), puis réessaie.', micDead: '⚠️ Je n’entends pas ton micro. Vérifie que le bon micro est sélectionné et autorisé pour ce site (icône de cadenas dans la barre d’adresse), puis touche Parler à nouveau.', micBlocked: 'Je ne peux pas utiliser le micro. Autorise l’accès au micro pour ce site dans les réglages du navigateur, puis touche 🎤 à nouveau.', micNone: 'Je n’ai pas compris. Touche 🎤 et réessaie.', micNoDevice: 'Je ne trouve pas de micro sur cet appareil.', micNet: 'La saisie vocale nécessite une connexion internet (le service vocal de ton navigateur). Tu peux toujours écrire.', micErr: 'La saisie vocale a rencontré un souci. Tu peux toujours écrire.',
-          fallback: 'Je ne connais qu’Uzio et je n’ai pas trouvé ça sur le site. Voici ce dont je peux parler :',
-          greetNamed: 'Salut {n} ! 👋 Je suis Uzio. Je connais chaque recoin de ce site et je peux inventer des défis pour toi. Qu’est-ce qui te fait envie ?',
-          greet: 'Salut ! 👋 Je suis Uzio. Je connais chaque recoin de ce site et je peux inventer des défis pour toi. Qu’est-ce qui te fait envie ?',
-          more: 'Voici où on peut aller ensuite :', related: 'Ça pourrait aussi t’intéresser :' },
-    de: { title: 'Uzio AI', sub: 'Weiß alles über Uzio', ph: 'Frag mich alles über Uzio…', send: 'Senden', close: 'Schließen', reset: 'Neuer Chat', open: 'Uzio AI öffnen',
-          thinking: 'Uzio tippt', mic: 'Spracheingabe', micStop: 'Zuhören beenden', listening: 'Ich höre zu…', speak: 'Mit Uzio sprechen', speakStop: 'Ich höre zu… tippen zum Beenden', speakNo: 'Sprache wird von diesem Browser nicht unterstützt',
-          micFile: '⚠️ Spracheingabe funktioniert nicht, wenn die Seite als Datei auf deinem Computer geöffnet wird. Stelle die Seite online (https) oder starte sie über einen lokalen Server (localhost) und versuche es erneut.', micDead: '⚠️ Ich höre dein Mikrofon nicht. Prüfe, ob das richtige Mikrofon ausgewählt und für diese Seite erlaubt ist (Schloss-Symbol in der Adressleiste), und tippe erneut auf Sprechen.', micBlocked: 'Ich kann das Mikrofon nicht nutzen. Erlaube den Mikrofonzugriff für diese Seite in den Browsereinstellungen und tippe dann erneut auf 🎤.', micNone: 'Das habe ich nicht verstanden. Tippe auf 🎤 und versuche es nochmal.', micNoDevice: 'Ich finde auf diesem Gerät kein Mikrofon.', micNet: 'Spracheingabe braucht eine Internetverbindung (der Sprachdienst deines Browsers). Du kannst mir trotzdem schreiben.', micErr: 'Bei der Spracheingabe ist etwas schiefgelaufen. Du kannst mir trotzdem schreiben.',
-          fallback: 'Ich kenne nur Uzio und habe das auf der Seite nicht gefunden. Dabei kann ich helfen:',
-          greetNamed: 'Hey {n}! 👋 Ich bin Uzio. Ich kenne jede Ecke dieser Seite und kann Challenges für dich erfinden. Was interessiert dich?',
-          greet: 'Hey! 👋 Ich bin Uzio. Ich kenne jede Ecke dieser Seite und kann Challenges für dich erfinden. Was interessiert dich?',
-          more: 'Hier können wir weitermachen:', related: 'Das könnte dich auch interessieren:' }
+    en: { title: 'Uzio AI', sub: "Your gaming companion", ph: "Say something to Uzio…", send: 'Send', close: 'Close', reset: 'New chat', open: "Talk to Uzio",
+          thinking: "Typing…", mic: 'Voice input', micStop: 'Stop listening', listening: 'Listening…', speak: "Talk to me", speakStop: 'Listening… tap to stop', speakNo: 'Voice isn’t supported in this browser',
+          micFile: '⚠️ Voice input doesn’t work when the page is opened as a file on your computer. Put the site online (https) or run it from a local server (localhost), then try again.', micDead: '⚠️ I can’t hear your microphone. Check that the right microphone is selected and allowed for this site (lock icon in the address bar), then tap Speak again.', micBlocked: 'I can’t use the microphone. Allow microphone access for this site in your browser settings, then tap 🎤 again.', micNone: "Didn't quite catch that. Try again?", micNoDevice: 'I can’t find a microphone on this device.', micNet: 'Voice input needs an internet connection (your browser’s speech service). You can still type to me.', micErr: "Something went wrong with the mic. You can still type.",
+          fallback: "Hmm, I'm not sure about that one. I can help with these, though:",
+          greetNamed: "Hey, {n}! What are we doing today?",
+          greet: "Hey! I'm Uzio. What are we doing today?",
+          more: "How about this?", related: "You can also ask me:" },
+    tr: { title: 'Uzio AI', sub: "Oyun arkadaşın", ph: "Uzio’ya yaz…", send: 'Gönder', close: 'Kapat', reset: 'Yeni sohbet', open: "Uzio ile konuş",
+          thinking: "Yazıyor…", mic: 'Sesli giriş', micStop: 'Dinlemeyi durdur', listening: 'Dinliyorum…', speak: "Benimle konuş", speakStop: 'Dinliyorum… durdurmak için dokun', speakNo: 'Bu tarayıcı sesi desteklemiyor',
+          micFile: '⚠️ Sayfa bilgisayarında dosya olarak açıldığında sesli giriş çalışmaz. Siteyi çevrimiçi (https) yayınla veya yerel sunucudan (localhost) çalıştır, sonra tekrar dene.', micDead: '⚠️ Mikrofonunu duyamıyorum. Doğru mikrofonun seçili ve bu site için izinli olduğunu kontrol et (adres çubuğundaki kilit simgesi), sonra tekrar Konuş’a dokun.', micBlocked: 'Mikrofonu kullanamıyorum. Tarayıcı ayarlarından bu site için mikrofon iznini aç, sonra 🎤’a tekrar dokun.', micNone: "Tam duyamadım, bir daha söyler misin?", micNoDevice: 'Bu cihazda mikrofon bulamıyorum.', micNet: 'Sesli giriş internet bağlantısı gerektirir (tarayıcının konuşma servisi). Yine de yazabilirsin.', micErr: "Mikrofonda bir sorun çıktı. Yazarak devam edebilirsin.",
+          fallback: "Bunu pek bilmiyorum. İstersen şunlara bakalım:",
+          greetNamed: "Selam {n}, bugün ne oynasak?",
+          greet: "Selam, ben Uzio! Ne yapalım?",
+          more: "Şuna ne dersin?", related: "Şunları da sorabilirsin:" },
+    fr: { title: 'Uzio AI', sub: "Ton partenaire de jeu", ph: "Écris à Uzio…", send: 'Envoyer', close: 'Fermer', reset: 'Nouveau chat', open: "Parler à Uzio",
+          thinking: "En train d’écrire…", mic: 'Saisie vocale', micStop: 'Arrêter l’écoute', listening: 'J’écoute…', speak: "Parle-moi", speakStop: 'J’écoute… touche pour arrêter', speakNo: 'La voix n’est pas prise en charge par ce navigateur',
+          micFile: '⚠️ La saisie vocale ne marche pas quand la page est ouverte comme un fichier sur ton ordinateur. Mets le site en ligne (https) ou lance-le depuis un serveur local (localhost), puis réessaie.', micDead: '⚠️ Je n’entends pas ton micro. Vérifie que le bon micro est sélectionné et autorisé pour ce site (icône de cadenas dans la barre d’adresse), puis touche Parler à nouveau.', micBlocked: 'Je ne peux pas utiliser le micro. Autorise l’accès au micro pour ce site dans les réglages du navigateur, puis touche 🎤 à nouveau.', micNone: "Je n’ai pas bien entendu. On réessaie ?", micNoDevice: 'Je ne trouve pas de micro sur cet appareil.', micNet: 'La saisie vocale nécessite une connexion internet (le service vocal de ton navigateur). Tu peux toujours écrire.', micErr: "Petit souci de micro. Tu peux toujours écrire.",
+          fallback: "Hmm, je ne suis pas sûr. Par contre, je peux t’aider avec ça :",
+          greetNamed: "Salut {n} ! On joue à quoi ?",
+          greet: "Salut ! Moi c’est Uzio. On fait quoi aujourd’hui ?",
+          more: "Et si on essayait ça ?", related: "Tu peux aussi me demander :" },
+    de: { title: 'Uzio AI', sub: "Dein Mitspieler", ph: "Schreib Uzio…", send: 'Senden', close: 'Schließen', reset: 'Neuer Chat', open: "Mit Uzio sprechen",
+          thinking: "Tippt…", mic: 'Spracheingabe', micStop: 'Zuhören beenden', listening: 'Ich höre zu…', speak: "Sprich mit mir", speakStop: 'Ich höre zu… tippen zum Beenden', speakNo: 'Sprache wird von diesem Browser nicht unterstützt',
+          micFile: '⚠️ Spracheingabe funktioniert nicht, wenn die Seite als Datei auf deinem Computer geöffnet wird. Stelle die Seite online (https) oder starte sie über einen lokalen Server (localhost) und versuche es erneut.', micDead: '⚠️ Ich höre dein Mikrofon nicht. Prüfe, ob das richtige Mikrofon ausgewählt und für diese Seite erlaubt ist (Schloss-Symbol in der Adressleiste), und tippe erneut auf Sprechen.', micBlocked: 'Ich kann das Mikrofon nicht nutzen. Erlaube den Mikrofonzugriff für diese Seite in den Browsereinstellungen und tippe dann erneut auf 🎤.', micNone: "Das hab ich nicht ganz verstanden. Noch mal?", micNoDevice: 'Ich finde auf diesem Gerät kein Mikrofon.', micNet: 'Spracheingabe braucht eine Internetverbindung (der Sprachdienst deines Browsers). Du kannst mir trotzdem schreiben.', micErr: "Mit dem Mikro ist etwas schiefgelaufen. Schreiben geht noch.",
+          fallback: "Hmm, da bin ich mir nicht sicher. Hierbei kann ich dir helfen:",
+          greetNamed: "Hey, {n}! Was machen wir heute?",
+          greet: "Hey! Ich bin Uzio. Was machen wir heute?",
+          more: "Wie wär’s hiermit?", related: "Das kannst du mich auch fragen:" }
   };
 
   /* ---------- challenge generator ---------- */
@@ -519,12 +498,12 @@
     var mm = MODE_MIN[mode], dur = mm[0] + ' ' + UNIT[mm[1]][lang];
     var xp = [120, 150, 200, 250][Math.min(3, diff + (Math.random() > .5 ? 1 : 0))];
     var coins = 20 * diff + Math.floor(Math.random() * 3) * 10;
-    var lab = CH_LABEL[lang], pep = new Array(diff + 1).join('🌶️');
+    var lab = CH_LABEL[lang], pep = ({en:['Easy','Medium','Hard'],tr:['Kolay','Orta','Zor'],fr:['Facile','Moyen','Difficile'],de:['Leicht','Mittel','Schwer']})[lang][diff-1];
     return '🎯 **' + pick(ADJ) + ' ' + pick(NOUN) + '**\n' +
       lab[0] + ': **' + mode + '** · ' + dur + '\n' +
       lab[1] + ': ' + pick(TWISTS[lang]) + '\n' +
       lab[2] + ': ' + pep + '\n' +
-      lab[3] + ': **+' + xp + ' XP** & ' + coins + ' 🪙\n\n' + CH_OUT[lang];
+      lab[3] + ': **+' + xp + ' XP** & ' + coins + ' 🪙\n\n' + (diff === 3 ? ({en:"Don't say I didn't warn you.",tr:'Uyarmadı deme.',fr:'Je t’aurai prévenu.',de:'Sag nicht, ich hätte dich nicht gewarnt.'})[lang] + '\n\n' : '') + CH_OUT[lang];
   }
 
   function dyn(kind, lang, q, profile, ctx) {
@@ -691,7 +670,8 @@
   }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fmt(s) {
-    return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\n/g, '<br>');
+    var html = esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\n/g, '<br>');
+    return win.UzioPersonality ? win.UzioPersonality.iconMarkup(html) : html;
   }
 
   function build() {
@@ -1135,14 +1115,14 @@
     dance: { words: ['dance', 'dans', 'dans et', 'danse', 'tanz', 'tanze'], ms: 3000, frames: [
       { translate: '0 0', rotate: '0deg' }, { translate: '-10% -5%', rotate: '-15deg' }, { translate: '0 2%', rotate: '0deg', scale: '1.08 .92' }, { translate: '10% -5%', rotate: '15deg' }, { translate: '0 2%', rotate: '0deg', scale: '1.08 .92' },
       { translate: '-10% -5%', rotate: '-15deg' }, { translate: '0 -9%', scale: '.92 1.08' }, { translate: '10% -5%', rotate: '15deg' }, { translate: '0 0', rotate: '0deg', scale: '1' }],
-      say: { en: 'Watch these moves! 💃', tr: 'Şu hareketlere bak! 💃', fr: 'Regarde ces pas ! 💃', de: 'Schau dir diese Moves an! 💃' } },
+      say: { en: 'Not bad, right?', tr: 'Fena değil, değil mi?', fr: 'Pas mal, non ?', de: 'Gar nicht schlecht, oder?' } },
     spin: { words: ['spin', 'dön', 'tourne', 'dreh dich', 'drehen'], orb: true, /* the orb's own script turns it */
-      say: { en: 'Wheee! 🌀', tr: 'Vuuuu! 🌀', fr: 'Youhouuu ! 🌀', de: 'Huiii! 🌀' } },
+      say: { en: 'Okay, that was fun.', tr: 'Tamam, bu eğlenceliydi.', fr: 'C’était marrant.', de: 'Okay, das hat Spaß gemacht.' } },
     jump: { words: ['jump', 'zıpla', 'saute', 'spring', 'hüpf'], ms: 1200, frames: [
       { translate: '0 0', scale: '1' }, { translate: '0 5%', scale: '1.15 .82', offset: .2 }, { translate: '0 -24%', scale: '.9 1.12', offset: .5 }, { translate: '0 3%', scale: '1.14 .85', offset: .75 }, { translate: '0 -4%', scale: '.97 1.03', offset: .88 }, { translate: '0 0', scale: '1' }],
-      say: { en: 'Boing! 🚀', tr: 'Hoop! 🚀', fr: 'Hop là ! 🚀', de: 'Boing! 🚀' } }
+      say: { en: 'Boing!', tr: 'Hop!', fr: 'Hop !', de: 'Boing!' } }
   };
-  var DIZZY = { en: 'Whoa… the room is still spinning 😵‍💫', tr: 'Off… oda hâlâ dönüyor 😵‍💫', fr: 'Ouh là… la pièce tourne encore 😵‍💫', de: 'Uff… der Raum dreht sich immer noch 😵‍💫' };
+  var DIZZY = { en: 'I’m never doing that again.', tr: 'Bir daha yapmam.', fr: 'Je ne refais plus jamais ça.', de: 'Das mach ich nie wieder.' };
   function dizzy(lang) { /* the message and the circling stars; the face and sway are in script.js */
     var host = doc.getElementById('roomOrb'), ms = 3200;
     if (!host || orbAt !== 'room' || !orbBodyEl) return;
