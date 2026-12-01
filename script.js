@@ -309,7 +309,7 @@
     'perks':   { c: '#b8ff1f', ink: '#4d6b00', e: 'Perks', t: 'Look what you\'ve earned.', p: 'Check your progress and see what you can get with your coins.' },
     'uzio-ai': { c: '#ffa11a', e: 'Uzio AI', t: 'Hey, it\'s me. Uzio.', p: 'Need a challenge? Got a question? I\'m here.' }
   };
-  var viewEl = $('view'), panel = $('panel'), curView = 'home', swapToken = 0;
+  var viewEl = $('view'), panel = $('panel'), curView = 'home';
 
   /* ---------- Helpers ---------- */
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -410,7 +410,7 @@
     panel.classList.toggle('quiet', !!quiet);
     panel.innerHTML = (RENDER[id] || rHome)();
     applyLanguage(panel);
-    Array.prototype.forEach.call(panel.querySelectorAll('.dash > *'), function (el, i) { el.style.animationDelay = (Math.min(i, 8) * 35) + 'ms'; });
+    if (!quiet) Array.prototype.forEach.call(panel.querySelectorAll('.dash > *'), function (el, i) { el.style.animationDelay = (Math.min(i, 8) * 35) + 'ms'; });
     var pr = panel.querySelector('.ring .pr');
     if (pr) requestAnimationFrame(function () { requestAnimationFrame(function () { pr.style.strokeDashoffset = pr.getAttribute('data-off'); }); });
   }
@@ -433,21 +433,46 @@
   }
 
   var firstShow = true;
-  function swapContent(id, v) {
-    var token = ++swapToken;
-    var apply = function () {
-      if (token !== swapToken) return;
-      panel.style.minHeight = '';
-      renderPanel(id);
-      renderTitle(id, v); $('blurb').textContent = translateString(v.p); if(window.UzioPersonality)window.UzioPersonality.refresh();
-      viewEl.classList.remove('swap'); void viewEl.offsetWidth; viewEl.classList.add('swap');
-      panel.classList.remove('is-out'); viewEl.classList.remove('is-out');
-    };
-    if (firstShow || reduce) { firstShow = false; apply(); return; }
-    panel.style.minHeight = panel.offsetHeight + 'px'; /* keeps the page height steady while content swaps */
-    panel.classList.add('is-out'); viewEl.classList.add('is-out');
-    setTimeout(apply, 200);
+  var zoomSelector = '#view > .t, #panel .dash > .card, #panel .dash > .sec, #panel .tiles > .tile, #panel .vgrid > article, #panel .badges > .badge';
+  function clearTabZoom() {
+    document.querySelectorAll('.tab-zoom-in').forEach(function(el) {
+      el.classList.remove('tab-zoom-in');
+      el.style.removeProperty('--tab-delay');
+    });
   }
+  function swapContent(id, v) {
+    var animate = !firstShow && id !== 'uzio-ai' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var resetScroll = !firstShow;
+    firstShow = false;
+    clearTabZoom();
+    document.body.classList.toggle('is-room', id === 'uzio-ai');
+    renderPanel(id, true);
+    renderTitle(id, v); $('blurb').textContent = translateString(v.p);
+    if(window.UzioPersonality) window.UzioPersonality.refresh();
+    viewEl.classList.remove('swap');
+    if (resetScroll) window.scrollTo({top:0, behavior:'instant'});
+    if (animate) {
+      var quality = root.dataset.quality;
+      var step = quality === 'performance' ? 24 : quality === 'balanced' ? 32 : 42;
+      document.querySelectorAll(zoomSelector).forEach(function(el, i) {
+        el.style.setProperty('--tab-delay', Math.min(i, 10) * step + 'ms');
+        el.classList.add('tab-zoom-in');
+      });
+    }
+    window.dispatchEvent(new Event('uzio-tab-settled'));
+  }
+  function finishTabZoom(e) {
+    var el = e.target;
+    if (e.animationName !== 'uzio-tab-zoom' || !el.classList.contains('tab-zoom-in')) return;
+    el.classList.remove('tab-zoom-in');
+    el.style.removeProperty('--tab-delay');
+    window.dispatchEvent(new Event('uzio-tab-settled'));
+  }
+  document.addEventListener('animationend', finishTabZoom);
+  document.addEventListener('animationcancel', finishTabZoom);
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', function(e) {
+    if (e.matches) clearTabZoom();
+  });
 
   function show(id) {
     if (!views[id]) id = 'home';
@@ -456,7 +481,6 @@
       var on = t.getAttribute('data-view') === id;
       if (on) { t.setAttribute('aria-current', 'page'); activeTab = t; } else t.removeAttribute('aria-current');
     });
-    document.body.classList.toggle('is-room', id === 'uzio-ai'); /* the Uzio AI room is one fixed screen: no title, no scrolling */
     root.style.setProperty('--accent', v.c);
     if (v.ink) root.style.setProperty('--accent-ink', v.ink); else root.style.removeProperty('--accent-ink');
     moveDrop(activeTab);
@@ -643,7 +667,7 @@
     ['--rx', '--ry', '--gx', '--gy', '--px', '--py'].forEach(function (p) { el.style.removeProperty(p); });
   }
   panel.addEventListener('pointermove', function (e) {
-    if (reduce || e.pointerType === 'touch') return;
+    if (reduce || e.pointerType === 'touch' || root.dataset.quality === 'performance') { if (tiltEl) { tiltOff(tiltEl); tiltEl = null; } return; }
     var el = e.target.closest('.tile, .thumb');
     if (el !== tiltEl) { if (tiltEl) tiltOff(tiltEl); tiltEl = el; }
     if (!el) return;
