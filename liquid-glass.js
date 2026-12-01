@@ -56,6 +56,12 @@
       map.setAttribute('href',canvas.toDataURL('image/png'));
       el.classList.add('optics-ready');
     }
+    function quality() {
+      const q = document.documentElement.dataset.quality;
+      displace.setAttribute('scale', q === 'balanced' ? strength*.5 : q === 'performance' ? 0 : strength);
+    }
+    quality();
+    new MutationObserver(quality).observe(document.documentElement,{attributes:true,attributeFilter:['data-quality']});
     update();
     if ('ResizeObserver' in window) new ResizeObserver(update).observe(el);
     else window.addEventListener('resize',update);
