@@ -32,7 +32,8 @@
       const exit = atStart ? 1 : ease(clamp((bottom-top+12)/Math.min(band, Math.max(65, rect.height*.85))));
       const alpha = bypass ? 1 : Math.min(entry,exit);
       const shift = bypass ? 0 : 34*(1-entry)-24*(1-exit);
-      const blur = bypass ? 0 : 7*Math.pow(1-alpha,1.4);
+      const quality = document.documentElement.dataset.quality;
+      const blur = bypass || quality === "performance" ? 0 : (quality === "balanced" ? 3 : 7)*Math.pow(1-alpha,1.4);
       return [el,alpha,shift,blur];
     });
     states.forEach(([el,alpha,shift,blur]) => {
@@ -51,8 +52,10 @@
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',schedule,{passive:true});
   window.addEventListener('pageshow',schedule);
+  window.addEventListener('uzio-tab-settled',schedule);
   document.addEventListener('focusin',schedule);
   document.addEventListener('focusout',schedule);
   motion.addEventListener('change',schedule);
+  new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:["data-quality"]});
   refresh();
 })();
