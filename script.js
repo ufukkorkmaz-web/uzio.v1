@@ -343,8 +343,8 @@
       '<div class="sec s12">Find something to play</div>' +
       '<div class="s12 tiles">' +
         tile('🎮', 'Play', 'Pick a game and go for a new high score.', '2–5 min', '+ XP', 'var(--pink)', 'Open Play', 'play') +
-        tile('🎁', 'Perks', 'See what you can get with your coins.', 'Rewards', 'Coins', 'var(--green)', 'Open Perks', 'perks') +
         tile('🎬', 'Watch', 'Game previews, tips and a few surprises.', 'New videos', '+ bonus', 'var(--purple)', 'Open Watch', 'watch') +
+        tile('🎁', 'Perks', 'See what you can get with your coins.', 'Rewards', 'Coins', 'var(--green)', 'Open Perks', 'perks') +
         tile('✨', 'Uzio AI', 'Ask Uzio to make you a challenge.', 'Custom challenges', 'Your choice', 'var(--orange)', 'Talk to Uzio', 'uzio-ai') +
       '</div>' +
       '<section class="card s7 streak"><div class="streak-head"><span class="streak-flame" aria-hidden="true">' + FLAME + '</span><div class="info"><div class="kicker">Your streak</div><b>4-day streak</b><p class="sub">Play today to keep it.</p></div></div><ol class="streak-days" aria-label="Last 7 days">' + streakDays(4) + '</ol><button class="btn" type="button" data-act="goto" data-v="play" style="--c:var(--orange)">Play now →</button></section>' +
