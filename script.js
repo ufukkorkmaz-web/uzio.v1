@@ -236,6 +236,9 @@
   var dHead = dw.querySelector('.d-head');
   var dBridge = dw.querySelector('.d-bridge');
   var OFF = 24;
+  var DROP_MS = 750;          // length of the liquid-drop animation
+  var DROP_LAND = 0.65;        // page content swaps in once the drop has landed (share of DROP_MS)
+  var swapTimer = 0;
 
   function geom(p) { return { l: p.offsetLeft, t: p.offsetTop, w: p.offsetWidth, h: p.offsetHeight }; }
   function lerp(a, b, t) { return a + (b - a) * t; }
@@ -253,7 +256,7 @@
 
   /* The drop pulls away from the old tab, stretches a neck, and lands in the new one, shifting colour on the way. */
   function runDrop(f, g, c0, c1) {
-    var D = 950;
+    var D = DROP_MS;
     var fx = f.l + f.w / 2 + OFF, fy = f.t + f.h / 2 + OFF;
     var gx = g.l + g.w / 2 + OFF, gy = g.t + g.h / 2 + OFF;
     var dx = gx - fx, dy = gy - fy;
@@ -297,9 +300,11 @@
     var g = geom(p);
     var col = p.style.getPropertyValue('--c').trim();
     cancelDrop();
-    if (cur && curColor && !reduce && (cur.l !== g.l || cur.t !== g.t)) runDrop(cur, g, curColor, col);
+    var ran = false;
+    if (cur && curColor && !reduce && (cur.l !== g.l || cur.t !== g.t)) { runDrop(cur, g, curColor, col); ran = true; }
     cur = g;
     curColor = col;
+    return ran;
   }
   function resettle() { if (prevTab) { cur = null; moveDrop(prevTab); } }
   window.addEventListener('resize', resettle);
@@ -502,8 +507,19 @@
     });
     root.style.setProperty('--accent', v.c);
     if (v.ink) root.style.setProperty('--accent-ink', v.ink); else root.style.removeProperty('--accent-ink');
-    moveDrop(activeTab);
-    swapContent(id, v);
+    var dropRan = moveDrop(activeTab);
+    clearTimeout(swapTimer);
+    if (dropRan) {
+      // Let the old page fade away while the drop travels, then bring in the new page once it lands.
+      document.body.classList.add('tab-leaving');
+      swapTimer = setTimeout(function () {
+        document.body.classList.remove('tab-leaving');
+        swapContent(id, v);
+      }, Math.round(DROP_MS * DROP_LAND));
+    } else {
+      document.body.classList.remove('tab-leaving');
+      swapContent(id, v);
+    }
     document.title = v.e === 'Home' ? 'Uzio' : translateString(v.e) + ' · Uzio';
   }
 
