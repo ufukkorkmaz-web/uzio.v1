@@ -69,6 +69,9 @@
   Object.assign(I18N.tr, {'Welcome!':'Hoş geldin!'});
   Object.assign(I18N.fr, {'Welcome!':'Bienvenue !'});
   Object.assign(I18N.de, {'Welcome!':'Willkommen!'});
+  Object.assign(I18N.tr, {'Your streak':'Serin','4-day streak':'4 günlük seri','Play today to keep it.':'Bugün oyna, serin bozulmasın.','Play now →':'Şimdi oyna →','Today':'Bugün','Played':'Oynandı','Missed':'Kaçırıldı','Not played yet':'Henüz oynanmadı','Last 7 days':'Son 7 gün','Mon':'Pzt','Tue':'Sal','Wed':'Çar','Thu':'Per','Fri':'Cum','Sat':'Cmt','Sun':'Paz'});
+  Object.assign(I18N.fr, {'Your streak':'Ta série','4-day streak':'Série de 4 jours','Play today to keep it.':'Joue aujourd’hui pour la garder.','Play now →':'Jouer →','Today':'Aujourd’hui','Played':'Joué','Missed':'Manqué','Not played yet':'Pas encore joué','Last 7 days':'7 derniers jours','Mon':'Lun','Tue':'Mar','Wed':'Mer','Thu':'Jeu','Fri':'Ven','Sat':'Sam','Sun':'Dim'});
+  Object.assign(I18N.de, {'Your streak':'Deine Serie','4-day streak':'4-Tage-Serie','Play today to keep it.':'Spiel heute, um sie zu behalten.','Play now →':'Jetzt spielen →','Today':'Heute','Played':'Gespielt','Missed':'Verpasst','Not played yet':'Noch nicht gespielt','Last 7 days':'Letzte 7 Tage','Mon':'Mo','Tue':'Di','Wed':'Mi','Thu':'Do','Fri':'Fr','Sat':'Sa','Sun':'So'});
   var ATTR_I18N = ['aria-label','placeholder','title'];
   function translateString(str) {
     if (currentLang === 'en' || !str) return str;
@@ -321,6 +324,19 @@
   var ST = { saved: { 1: true } };
 
   /* ---------- Panels ---------- */
+  /* Streak card: 7 days ending today. The streak is the run of played days just before today. */
+  var FLAME = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.4 2.2c.4 3.1-1.3 4.6-2.9 6.3C7.8 10.3 6 12.1 6 15.2 6 18.9 8.7 22 12.2 22c3.6 0 6.3-2.7 6.3-6.5 0-2.4-1.1-4.2-2.4-5.6-.2 1.1-.8 2-1.7 2.4.4-3.9-.4-7.9-2-10.1z" fill="currentColor"/></svg>';
+  function streakDays(streak) {
+    var names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], now = new Date(), out = '';
+    for (var i = 6; i >= 0; i--) {
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+      var state = i === 0 ? 'today' : (i <= streak ? 'done' : 'miss');
+      var label = state === 'done' ? 'Played' : state === 'today' ? 'Not played yet' : 'Missed';
+      out += '<li class="sd sd-' + state + '" aria-label="' + label + '"><span class="dot">' + (state === 'done' ? FLAME : '') + '</span><small>' + (i === 0 ? 'Today' : names[d.getDay()]) + '</small></li>';
+    }
+    return out;
+  }
+
   function rHome() {
     return '<div class="dash">' +
       '<section class="card hero s12"><div><div class="kicker">Featured game</div><div class="hero-title">Neon Vault</div><p class="sub">Three rounds, one vault. You\'re already 60% of the way there.</p>' + bar(60) + '<div class="chips">' + chip('4 min left', '#fff') + chip('+120 XP', '#fff') + chip('2× combo', '#fff') + '</div></div><button class="btn white" type="button" data-act="demo" data-v="Continue Neon Vault" style="--c:var(--blue)">Keep playing</button></section>' +
@@ -331,7 +347,7 @@
         tile('🎬', 'Watch', 'Game previews, tips and a few surprises.', 'New videos', '+ bonus', 'var(--purple)', 'Open Watch', 'watch') +
         tile('✨', 'Uzio AI', 'Ask Uzio to make you a challenge.', 'Custom challenges', 'Your choice', 'var(--orange)', 'Talk to Uzio', 'uzio-ai') +
       '</div>' +
-      '<section class="card s7 uzio-pick"><div class="challenge-mascot" aria-hidden="true"><canvas class="challenge-orb-canvas" width="224" height="224"></canvas></div><div class="info"><div class="kicker">A challenge from Uzio</div><b>Got 90 seconds?</b><p class="sub">I\'ll make it a little harder this time. Extra XP if you win.</p><button class="btn" type="button" data-act="open-uzio" style="--c:var(--green)">Challenge me →</button></div></section>' +
+      '<section class="card s7 streak"><div class="streak-head"><span class="streak-flame" aria-hidden="true">' + FLAME + '</span><div class="info"><div class="kicker">Your streak</div><b>4-day streak</b><p class="sub">Play today to keep it.</p></div></div><ol class="streak-days" aria-label="Last 7 days">' + streakDays(4) + '</ol><button class="btn" type="button" data-act="goto" data-v="play" style="--c:var(--orange)">Play now →</button></section>' +
       '<section class="card s5"><h2>Today\'s tasks <span class="hint">2 of 3 done</span></h2>' + bar(67, 'var(--pink)') + '<div class="group" style="margin-top:16px;box-shadow:none;background:var(--fill)">' +
         '<div class="row"><span class="check">✓</span><div class="info"><b>New personal best</b><small>Beat any of your high scores.</small></div></div>' +
         '<div class="row"><span class="check">✓</span><div class="info"><b>Keep the combo</b><small>Get a 5× combo.</small></div></div>' +
