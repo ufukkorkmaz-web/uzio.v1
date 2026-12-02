@@ -71,6 +71,9 @@
   Object.assign(I18N.de, {'Welcome!':'Willkommen!'});
   Object.assign(I18N.tr, {'Your streak':'Serin','4-day streak':'4 günlük seri','Play today to keep it.':'Bugün oyna, serin bozulmasın.','Play now →':'Şimdi oyna →','Today':'Bugün','Played':'Oynandı','Missed':'Kaçırıldı','Not played yet':'Henüz oynanmadı','Last 7 days':'Son 7 gün','Mon':'Pzt','Tue':'Sal','Wed':'Çar','Thu':'Per','Fri':'Cum','Sat':'Cmt','Sun':'Paz'});
   Object.assign(I18N.fr, {'Your streak':'Ta série','4-day streak':'Série de 4 jours','Play today to keep it.':'Joue aujourd’hui pour la garder.','Play now →':'Jouer →','Today':'Aujourd’hui','Played':'Joué','Missed':'Manqué','Not played yet':'Pas encore joué','Last 7 days':'7 derniers jours','Mon':'Lun','Tue':'Mar','Wed':'Mer','Thu':'Jeu','Fri':'Ven','Sat':'Sam','Sun':'Dim'});
+  Object.assign(I18N.tr, {'Play now':'Şimdi oyna','Join event':'Katıl'});
+  Object.assign(I18N.fr, {'Play now':'Jouer','Join event':'Participer'});
+  Object.assign(I18N.de, {'Play now':'Jetzt spielen','Join event':'Mitmachen'});
   Object.assign(I18N.de, {'Your streak':'Deine Serie','4-day streak':'4-Tage-Serie','Play today to keep it.':'Spiel heute, um sie zu behalten.','Play now →':'Jetzt spielen →','Today':'Heute','Played':'Gespielt','Missed':'Verpasst','Not played yet':'Noch nicht gespielt','Last 7 days':'Letzte 7 Tage','Mon':'Mo','Tue':'Di','Wed':'Mi','Thu':'Do','Fri':'Fr','Sat':'Sa','Sun':'So'});
   var ATTR_I18N = ['aria-label','placeholder','title'];
   function translateString(str) {
@@ -347,12 +350,12 @@
         tile('🎁', 'Perks', 'See what you can get with your coins.', 'Rewards', 'Coins', 'var(--green)', 'Open Perks', 'perks') +
         tile('✨', 'Uzio AI', 'Ask Uzio to make you a challenge.', 'Custom challenges', 'Your choice', 'var(--orange)', 'Talk to Uzio', 'uzio-ai') +
       '</div>' +
-      '<section class="card s7 streak"><div class="streak-head"><span class="streak-flame" aria-hidden="true">' + FLAME + '</span><div class="info"><div class="kicker">Your streak</div><b>4-day streak</b><p class="sub">Play today to keep it.</p></div></div><ol class="streak-days" aria-label="Last 7 days">' + streakDays(4) + '</ol><button class="btn" type="button" data-act="goto" data-v="play" style="--c:var(--orange)">Play now →</button></section>' +
+      '<section class="card s7 streak"><div class="streak-head"><span class="streak-flame" aria-hidden="true">' + FLAME + '</span><div class="info"><div class="kicker">Your streak</div><b>4-day streak</b><p class="sub">Play today to keep it.</p></div></div><ol class="streak-days" aria-label="Last 7 days">' + streakDays(4) + '</ol><button class="btn" type="button" data-act="goto" data-v="play" style="--c:var(--orange)">Play now</button></section>' +
       '<section class="card s5"><h2>Today\'s tasks <span class="hint">2 of 3 done</span></h2>' + bar(67, 'var(--pink)') + '<div class="group" style="margin-top:16px;box-shadow:none;background:var(--fill)">' +
         '<div class="row"><span class="check">✓</span><div class="info"><b>New personal best</b><small>Beat any of your high scores.</small></div></div>' +
         '<div class="row"><span class="check">✓</span><div class="info"><b>Keep the combo</b><small>Get a 5× combo.</small></div></div>' +
         '<div class="row"><span class="check todo">○</span><div class="info"><b>Uzio\'s challenge</b><small>Finish a challenge from Uzio.</small></div></div></div></section>' +
-      '<section class="card quote s12"><div><div class="kicker">Happening now</div><blockquote>Double XP Hour</blockquote><p class="sub">Finish three games before time runs out. There\'s a surprise waiting for you.</p></div><button class="btn" type="button" data-act="demo" data-v="Double XP event" style="--c:var(--purple)">Join event →</button></section>' +
+      '<section class="card quote s12"><div><div class="kicker">Happening now</div><blockquote>Double XP Hour</blockquote><p class="sub">Finish three games before time runs out. There\'s a surprise waiting for you.</p></div><button class="btn" type="button" data-act="demo" data-v="Double XP event" style="--c:var(--purple)">Join event</button></section>' +
       '</div>';
   }
 
