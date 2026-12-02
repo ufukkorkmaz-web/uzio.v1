@@ -8,7 +8,7 @@
 /* ---------- Card ---------- */
 .medal {
   --s: 76px; --rc: #8e8e93;
-  position: relative; display: grid; justify-items: center; align-content: start; gap: 6px;
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px;
   padding: 24px 12px 16px; text-align: center; border: 0; font: inherit; color: inherit; cursor: pointer;
   border-radius: 24px; background: var(--fill); -webkit-tap-highlight-color: transparent;
   transition: transform .5s var(--spring), background-color .25s ease, box-shadow .3s ease;
@@ -16,9 +16,30 @@
 .medal:not(.in) { opacity: 0; }
 .medal.in { animation: mIn .65s var(--spring) var(--d, 0ms) backwards; }
 .medal b { font-size: 15px; font-weight: 700; letter-spacing: -.01em; margin-top: 8px; }
-.medal small { color: var(--fg2); font-size: 12.5px; line-height: 1.3; }
+.medal small { color: var(--fg2); font-size: 12.5px; line-height: 1.3; margin-bottom: 10px; }
 .medal:hover { transform: translateY(-4px) scale(1.03); }
 .medal.is-unlocked:hover { background: color-mix(in srgb, var(--c) 16%, var(--fill)); box-shadow: 0 16px 34px color-mix(in srgb, var(--c) 28%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent); }
+.medal > .m-wrap { flex: none; }
+.bdg-tag .m-tag { margin-top: 10px; }
+
+/* Rare + Legendary cards: tinted glass glow, holographic hairline edge (unlocked) */
+.medal.rar-rare.is-unlocked, .medal.rar-legendary.is-unlocked {
+  background: radial-gradient(circle at 50% 16%, color-mix(in srgb, var(--c) 34%, transparent), transparent 66%), linear-gradient(180deg, color-mix(in srgb, var(--c) 9%, transparent), transparent 70%), var(--fill);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 0 22px color-mix(in srgb, var(--c) 14%, transparent), 0 0 30px color-mix(in srgb, var(--c) 24%, transparent), 0 10px 26px rgba(0, 0, 0, .12);
+}
+.medal.rar-rare.is-unlocked::before, .medal.rar-legendary.is-unlocked::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; opacity: .75;
+  background: linear-gradient(120deg, #ff7ad9, #ffd56e, #8dffb8, #6fd0ff, #b88cff, #ff7ad9); background-size: 260% 100%; animation: mFlow 6s linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.medal.rar-rare.is-unlocked:hover, .medal.rar-legendary.is-unlocked:hover {
+  background: radial-gradient(circle at 50% 16%, color-mix(in srgb, var(--c) 46%, transparent), transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--c) 13%, transparent), transparent 70%), var(--fill);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 0 26px color-mix(in srgb, var(--c) 20%, transparent), 0 0 42px color-mix(in srgb, var(--c) 38%, transparent), 0 16px 34px rgba(0, 0, 0, .16);
+}
+/* locked rare / legendary: dormant, but with a faint coloured glow so you can tell they're special */
+.medal.rar-rare.is-locked { background: radial-gradient(circle at 50% 18%, rgba(180, 77, 255, .16), transparent 68%); box-shadow: inset 0 0 0 1.5px rgba(180, 77, 255, .5), inset 0 0 20px rgba(180, 77, 255, .1), 0 0 24px rgba(180, 77, 255, .18); }
+.medal.rar-legendary.is-locked { background: radial-gradient(circle at 50% 18%, rgba(255, 161, 26, .18), transparent 68%); box-shadow: inset 0 0 0 1.5px rgba(255, 161, 26, .55), inset 0 0 20px rgba(255, 161, 26, .1), 0 0 26px rgba(255, 161, 26, .22); }
+
 .medal.is-locked { background: transparent; box-shadow: inset 0 0 0 1.5px var(--sep); }
 .medal.is-locked b, .medal.is-locked small { opacity: .75; }
 .medal:active { transform: scale(.97); transition-duration: .15s; }
@@ -106,7 +127,7 @@
 
 /* ---------- Tags ---------- */
 .m-tag {
-  display: inline-flex; align-items: center; margin-top: 4px; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: .01em;
+  display: inline-flex; align-items: center; margin-top: auto; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: .01em;
   background: color-mix(in srgb, var(--rc) 16%, transparent); color: color-mix(in srgb, var(--rc) 72%, var(--fg));
 }
 .m-tag.t-r { color: #fff; background: linear-gradient(110deg, #ff2d75, #b44dff, #1ea7ff, #30d158, #ff2d75); background-size: 260% 100%; animation: mFlow 5s linear infinite; }
