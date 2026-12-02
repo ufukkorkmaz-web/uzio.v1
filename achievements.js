@@ -108,7 +108,7 @@
     var L = lang(), s = sealed(b), locked = !b.u, mode = s ? 'sealed' : locked ? 'locked' : 'open';
     var name = s ? T('mystery') : b.n[L], desc = s ? T('tap') : b.d[L];
     var state = s ? T('mystery') : locked ? T('kLock') : T('kUnl');
-    return '<button type="button" class="badge medal ' + (locked ? 'is-locked' : 'is-unlocked') + (s ? ' is-sealed' : '') + '" data-id="' + b.id + '" style="--c:' + (s ? '#ff2d75' : b.c) + ';--d:' + ((i % 6) * 70) + 'ms" aria-label="' + esc(name + ' — ' + T(RAR[b.r]) + ', ' + state) + '">' +
+    return '<button type="button" class="badge medal rar-' + RAR[b.r] + ' ' + (locked ? 'is-locked' : 'is-unlocked') + (s ? ' is-sealed' : '') + '" data-id="' + b.id + '" style="--c:' + (s ? '#ff2d75' : b.c) + ';--d:' + ((i % 6) * 70) + 'ms" aria-label="' + esc(name + ' — ' + T(RAR[b.r]) + ', ' + state) + '">' +
       wrapHTML(b, mode) + '<b>' + esc(name) + '</b><small>' + esc(desc) + '</small>' +
       (s ? '' : tagHTML(b, locked)) + (s ? '<span class="m-new">' + T('isNew') + '</span>' : '') + '</button>';
   }
