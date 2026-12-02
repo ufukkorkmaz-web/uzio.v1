@@ -3,7 +3,7 @@
    SPEED  - how far each wheel tick travels (lower = slower, 1 = browser default distance)
    SMOOTH - glide length (lower = longer, floatier glide; higher = snappier). Try 0.06 - 0.15 */
 (function () {
-  var SPEED = 0.6, SMOOTH = 0.085;
+  var SPEED = 0.95, SMOOTH = 0.085;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (matchMedia('(pointer: coarse)').matches) return;          /* leave touch scrolling native */
 
