@@ -475,16 +475,23 @@ h1 { margin: 0; font-size: clamp(36px, 6.4vw, 60px); line-height: 1.03; font-wei
 .uzio-orb.no-gl canvas { background: conic-gradient(from 0deg, #1ea7ff, #ff2d75, #b8ff1f, #b44dff, #ffa11a, #1ea7ff); clip-path: circle(37%); }
 @keyframes orbfloat { 50% { transform: translateY(-5px); } }
 
-/* ---------- Toast ---------- */
+/* ---------- Toast ----------
+   Sequence (driven by script.js): a circle zooms in -> stretches into the pill ->
+   message fades in -> holds ~3s -> message fades out -> pill shrinks back to a circle -> zooms out. */
 .toast {
+  --toast-h: 48px;
   position: fixed; z-index: 200; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom, 0px)); max-width: calc(100vw - 32px);
-  padding: 14px 22px; border-radius: 999px; background: rgba(20, 20, 24, .88); color: #fff; font-size: 15px; font-weight: 600; letter-spacing: -.01em;
+  height: var(--toast-h); width: var(--toast-h); padding: 0; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  border-radius: 999px; background: rgba(20, 20, 24, .88); color: #fff; font-size: 15px; font-weight: 600; letter-spacing: -.01em;
   -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
   box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .22), 0 18px 40px rgba(0, 0, 0, .35);
-  opacity: 0; transform: translate(-50%, 24px) scale(.9); pointer-events: none;
-  transition: opacity .25s ease, transform .55s var(--spring);
+  opacity: 0; transform: translate(-50%, 0) scale(0); transform-origin: center; pointer-events: none;
+  transition: opacity .2s ease, transform .45s var(--spring), width .55s cubic-bezier(.65, 0, .25, 1);
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.toast.closing { transition: opacity .25s ease .1s, transform .35s cubic-bezier(.5, 0, .75, 0), width .45s cubic-bezier(.65, 0, .25, 1); }
+.toast-msg { flex: none; padding: 0 22px; white-space: nowrap; opacity: 0; transition: opacity .25s ease; }
+.toast.has-msg .toast-msg { opacity: 1; }
 
 /* ---------- Onboarding ---------- */
 .onb {
