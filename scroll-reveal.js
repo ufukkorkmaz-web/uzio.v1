@@ -4,7 +4,7 @@
   const bar = document.getElementById('bar');
   if (!panel || !view || !bar) return;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const selector = '#view > .t, #panel .dash > .card, #panel .dash > .sec, #panel .tiles > .tile, #panel .vgrid > article, #panel .badges > .badge';
+  const selector = '#view > .t, #panel .dash > .card, #panel .dash > .sec, #panel .tiles > .tile, #panel .vgrid > article, #panel .badges > .badge, #panel .medals > .medal';
   let items = [], frame = 0;
   const clamp = x => Math.max(0, Math.min(1, x));
   const ease = x => x*x*x*(x*(x*6-15)+10);
