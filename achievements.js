@@ -14,7 +14,7 @@
 
   /* ---------- UI strings [en, tr, fr, de] ---------- */
   var UI = {
-    title:    ['Achievements', 'Başarımlar', 'Succès', 'Erfolge'],
+    title:    ['Achievements', 'Başarılarım', 'Succès', 'Erfolge'],
     unlocked: ['unlocked', 'açıldı', 'débloqués', 'freigeschaltet'],
     of:       ['of', '/', 'sur', 'von'],
     common:   ['Common', 'Yaygın', 'Commun', 'Gewöhnlich'],
