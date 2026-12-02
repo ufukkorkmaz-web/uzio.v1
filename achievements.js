@@ -123,7 +123,7 @@
     var tmp = document.createElement('div');
     tmp.innerHTML = '<div class="sec s12 ach-sec">' + T('title') + ' <small>' + have + ' ' + T('of') + ' ' + BADGES.length + ' ' + T('unlocked') + '</small></div>' +
       '<section class="s12 medals" aria-label="' + esc(T('title')) + '">' + BADGES.map(cardHTML).join('') + '</section>';
-    while (tmp.firstChild) shop.parentNode.insertBefore(tmp.firstChild, shop);
+    while (tmp.firstChild) shop.parentNode.appendChild(tmp.firstChild);   /* after Shop and Up next */
     watch(panel.querySelectorAll('.medal'));
   }
   function watch(list) {
