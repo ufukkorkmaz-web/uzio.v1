@@ -1,0 +1,171 @@
+/* ============================================================
+   Uzio Achievements: glass medals, holographic rare badges, reveal modal
+   (markup + logic live in achievements.js)
+   ============================================================ */
+
+.medals { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 14px; }
+
+/* ---------- Card ---------- */
+.medal {
+  --s: 76px; --rc: #8e8e93;
+  position: relative; display: grid; justify-items: center; align-content: start; gap: 6px;
+  padding: 24px 12px 16px; text-align: center; border: 0; font: inherit; color: inherit; cursor: pointer;
+  border-radius: 24px; background: var(--fill); -webkit-tap-highlight-color: transparent;
+  transition: transform .5s var(--spring), background-color .25s ease, box-shadow .3s ease;
+}
+.medal:not(.in) { opacity: 0; }
+.medal.in { animation: mIn .65s var(--spring) var(--d, 0ms) backwards; }
+.medal b { font-size: 15px; font-weight: 700; letter-spacing: -.01em; margin-top: 8px; }
+.medal small { color: var(--fg2); font-size: 12.5px; line-height: 1.3; }
+.medal:hover { transform: translateY(-4px) scale(1.03); }
+.medal.is-unlocked:hover { background: color-mix(in srgb, var(--c) 16%, var(--fill)); box-shadow: 0 16px 34px color-mix(in srgb, var(--c) 28%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent); }
+.medal.is-locked { background: transparent; box-shadow: inset 0 0 0 1.5px var(--sep); }
+.medal.is-locked b, .medal.is-locked small { opacity: .75; }
+.medal:active { transform: scale(.97); transition-duration: .15s; }
+.medal:focus-visible { outline: 3px solid var(--accent, #1ea7ff); outline-offset: 3px; }
+
+/* ---------- Medal (shared by cards and the modal) ---------- */
+.m-wrap {
+  position: relative; width: var(--s); height: var(--s); flex: none;
+  transform: perspective(520px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .35s var(--spring);
+}
+.m-disc {
+  position: absolute; inset: 0; border-radius: 50%; overflow: hidden; isolation: isolate;
+  background: radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--c) 38%, #fff) 0, var(--c) 52%, color-mix(in srgb, var(--c) 68%, #000) 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .55), inset 0 7px 12px rgba(255, 255, 255, .32), inset 0 -8px 14px rgba(0, 0, 0, .2),
+              0 10px 22px color-mix(in srgb, var(--c) 42%, transparent);
+}
+.m-disc::after { /* inner glass ring */
+  content: ""; position: absolute; inset: calc(var(--s) * .1); border-radius: 50%; z-index: 1; pointer-events: none;
+  border: 1.5px solid rgba(255, 255, 255, .42); background: linear-gradient(160deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0) 60%);
+}
+.m-ico {
+  position: absolute; left: 50%; top: 50%; z-index: 2; width: calc(var(--s) * .46); height: calc(var(--s) * .46); transform: translate(-50%, -50%);
+  fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .28));
+}
+.m-ico .f { fill: #fff; stroke: none; }
+.m-q { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: calc(var(--s) * .5); text-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
+.m-gloss {
+  position: absolute; z-index: 3; left: 12%; top: 5%; width: 76%; height: 44%; border-radius: 50%; pointer-events: none; opacity: .8;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, 0));
+}
+.m-shine {
+  position: absolute; inset: 0; z-index: 4; pointer-events: none; transform: translateX(-130%);
+  background: linear-gradient(105deg, transparent 36%, rgba(255, 255, 255, .8) 50%, transparent 64%);
+}
+.m-holo { display: none; position: absolute; inset: -45%; z-index: 0; mix-blend-mode: overlay; opacity: .78; filter: saturate(1.4);
+  background: conic-gradient(#ff7ad9, #ffd56e, #8dffb8, #6fd0ff, #b88cff, #ff7ad9); animation: mSpin 7s linear infinite; }
+
+/* Rare: holographic foil, pulsing halo, twinkling sparkles, periodic shine */
+.m-wrap.r-rare:not(.is-locked) .m-holo, .m-wrap.r-legendary:not(.is-locked) .m-holo { display: block; }
+.m-wrap.r-rare.is-open .m-disc { animation: mHalo 2.8s ease-in-out infinite; }
+.m-wrap.r-rare.is-open .m-shine, .m-wrap.r-legendary.is-open .m-shine { animation: mShineLoop 5.5s ease-in-out infinite; }
+.m-spark i {
+  position: absolute; z-index: 5; width: calc(var(--s) * .2); height: calc(var(--s) * .2); pointer-events: none; opacity: 0;
+  background: linear-gradient(135deg, #fff, #ffd45e); filter: drop-shadow(0 0 3px rgba(255, 160, 0, .85));
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  animation: mTw 2.6s ease-in-out infinite;
+}
+.m-spark i:nth-child(1) { right: -7%; top: -5%; }
+.m-spark i:nth-child(2) { left: -9%; top: 28%; width: calc(var(--s) * .14); height: calc(var(--s) * .14); animation-delay: .9s; }
+.m-spark i:nth-child(3) { right: 2%; bottom: -4%; width: calc(var(--s) * .16); height: calc(var(--s) * .16); animation-delay: 1.7s; }
+.m-spark i:nth-child(4) { left: 6%; top: -8%; width: calc(var(--s) * .11); height: calc(var(--s) * .11); animation-delay: 2.1s; }
+
+/* Locked: frosted, with a progress ring and a lock */
+.m-wrap.is-locked .m-disc { background: var(--fill2, var(--fill)); box-shadow: inset 0 0 0 1.5px var(--sep); }
+.m-wrap.is-locked .m-disc::after { border-color: var(--sep); background: none; }
+.m-wrap.is-locked .m-ico { stroke: var(--fg2); opacity: .6; filter: none; }
+.m-wrap.is-locked .m-ico .f { fill: var(--fg2); }
+.m-wrap.is-locked .m-gloss { opacity: .22; }
+.m-ring { position: absolute; left: -6px; top: -6px; width: calc(100% + 12px); height: calc(100% + 12px); transform: rotate(-90deg); overflow: visible; }
+.m-ring circle { fill: none; stroke-width: 4; }
+.m-ring .tr { stroke: var(--fill2, var(--fill)); }
+.m-ring .pr { stroke: var(--c); stroke-linecap: round; stroke-dasharray: 295.31; stroke-dashoffset: 295.31; transition: stroke-dashoffset 1.3s var(--smooth) .45s; }
+.in .m-ring .pr, .bdg-hero .m-ring .pr { stroke-dashoffset: var(--off, 295.31); }
+.m-lock {
+  position: absolute; right: -5px; bottom: -5px; z-index: 6; width: calc(var(--s) * .32); height: calc(var(--s) * .32); border-radius: 50%;
+  display: grid; place-items: center; background: var(--card); box-shadow: 0 2px 7px rgba(0, 0, 0, .2), inset 0 0 0 1px var(--sep);
+}
+.m-lock svg { width: 56%; height: 56%; fill: none; stroke: var(--fg2); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Sealed: a mystery medal waiting to be opened */
+.m-wrap.is-sealed .m-disc { background: linear-gradient(150deg, rgba(120, 120, 140, .85), rgba(60, 60, 80, .92)); }
+.m-wrap.is-sealed .m-holo { display: block; opacity: .55; }
+.m-wrap.is-sealed::before {
+  content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--c); pointer-events: none; animation: mPulse 1.8s ease-out infinite;
+}
+.m-new {
+  position: absolute; top: 10px; right: 10px; padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .09em; color: #fff;
+  background: linear-gradient(135deg, #ff2d75, #ff9500); box-shadow: 0 4px 10px rgba(255, 45, 85, .4);
+}
+
+/* Shine on hover + one sweep when a medal first appears (class added by JS, removed on animationend) */
+.m-shine.sweep { animation: mShine 1s ease; }
+.medal:hover .m-wrap .m-shine, .bdg-hero:hover .m-wrap .m-shine { animation: mShine .9s ease; }
+
+/* ---------- Tags ---------- */
+.m-tag {
+  display: inline-flex; align-items: center; margin-top: 4px; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: .01em;
+  background: color-mix(in srgb, var(--rc) 16%, transparent); color: color-mix(in srgb, var(--rc) 72%, var(--fg));
+}
+.m-tag.t-r { color: #fff; background: linear-gradient(110deg, #ff2d75, #b44dff, #1ea7ff, #30d158, #ff2d75); background-size: 260% 100%; animation: mFlow 5s linear infinite; }
+.m-tag.t-l { --rc: #ffa11a; }
+
+/* ---------- Modal ---------- */
+.bdg-modal { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 20px; visibility: hidden; pointer-events: none; transition: visibility 0s .45s; }
+.bdg-modal.open { visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.bdg-back { position: absolute; inset: 0; opacity: 0; background: rgba(8, 8, 22, .5); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); transition: opacity .4s ease; }
+.bdg-modal.open .bdg-back { opacity: 1; }
+.bdg-card {
+  position: relative; width: min(380px, 100%); padding: 30px 26px 24px; border-radius: 34px; text-align: center; overflow: hidden;
+  opacity: 0; transform: scale(.82) translateY(24px); transition: transform .65s var(--spring), opacity .3s ease;
+}
+.bdg-modal.open .bdg-card { opacity: 1; transform: none; }
+.bdg-rays {
+  position: absolute; left: 50%; top: 100px; width: 620px; height: 620px; margin: -310px 0 0 -310px; pointer-events: none; opacity: 0; transition: opacity 1s ease;
+  background: repeating-conic-gradient(from 0deg, transparent 0 9deg, color-mix(in srgb, var(--c) 42%, #fff 10%) 9deg 18deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0, transparent 66%); mask-image: radial-gradient(circle, #000 0, transparent 66%);
+  animation: mSpin 18s linear infinite;
+}
+.bdg-modal.reveal .bdg-rays { opacity: .55; }
+.bdg-hero { position: relative; z-index: 1; height: 156px; display: grid; place-items: center; }
+.bdg-hero .m-wrap { --s: 124px; }
+.bdg-txt, .bdg-actions { position: relative; z-index: 1; transition: opacity .45s ease, transform .6s var(--spring); }
+.bdg-txt.hold, .bdg-actions.hold { opacity: 0; transform: translateY(12px); pointer-events: none; }
+.bdg-kicker { font-size: 12.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--fg2); margin-top: 6px; }
+.bdg-kicker.rare { color: transparent; background: linear-gradient(90deg, #ff2d75, #b44dff, #1ea7ff, #30d158, #ff2d75); background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; animation: mFlow 4s linear infinite; }
+.bdg-card h3 { margin: 6px 0 6px; font-size: 28px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+.bdg-desc { margin: 0 0 6px; color: var(--fg2); font-size: 15px; line-height: 1.4; }
+.bdg-actions { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+.bdg-btn, .bdg-ghost { border: 0; font: inherit; font-size: 15px; font-weight: 700; padding: 12px 26px; border-radius: 999px; cursor: pointer; transition: transform .35s var(--spring), filter .2s ease; }
+.bdg-btn { color: #fff; background: color-mix(in srgb, var(--c, #1ea7ff) 82%, #000); box-shadow: 0 8px 20px color-mix(in srgb, var(--c, #1ea7ff) 40%, transparent); }
+.bdg-ghost { color: var(--fg); background: var(--fill); }
+.bdg-btn:hover, .bdg-ghost:hover { transform: scale(1.05); }
+.bdg-btn:active, .bdg-ghost:active { transform: scale(.96); }
+.bdg-btn:focus-visible, .bdg-ghost:focus-visible { outline: 3px solid var(--accent, #1ea7ff); outline-offset: 3px; }
+.bdg-prog { height: 8px; border-radius: 99px; background: var(--fill2, var(--fill)); overflow: hidden; margin: 12px auto 2px; width: 70%; }
+.bdg-prog i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--c); transition: width 1s var(--smooth) .3s; }
+.m-wrap.shake { animation: mShake .5s ease-in-out; }
+.m-wrap.flipin { animation: mFlip .95s var(--spring) backwards; }
+
+/* particles / rings / flash live in .bdg-fx, positioned by JS */
+.bdg-fx { position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
+.bdg-p { position: absolute; display: block; pointer-events: none; will-change: transform, opacity; }
+.bdg-p.star { clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+.bdg-p.dot { border-radius: 50%; }
+.bdg-p.bar { border-radius: 2px; }
+.bdg-ring { position: absolute; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .9); pointer-events: none; }
+.bdg-flash { position: absolute; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 68%); }
+
+/* ---------- Keyframes ---------- */
+@keyframes mIn { from { opacity: 0; transform: translateY(16px) scale(.92); } }
+@keyframes mShine { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
+@keyframes mShineLoop { 0%, 62% { transform: translateX(-130%); } 82%, 100% { transform: translateX(130%); } }
+@keyframes mSpin { to { transform: rotate(360deg); } }
+@keyframes mHalo { 50% { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .8), inset 0 7px 12px rgba(255, 255, 255, .32), inset 0 -8px 14px rgba(0, 0, 0, .2), 0 0 26px 3px color-mix(in srgb, var(--c) 55%, #ff7ad9), 0 10px 22px color-mix(in srgb, var(--c) 42%, transparent); } }
+@keyframes mTw { 0%, 100% { opacity: 0; transform: scale(.2) rotate(0deg); } 45%, 55% { opacity: 1; transform: scale(1) rotate(45deg); } }
+@keyframes mPulse { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(1.4); } }
+@keyframes mFlow { to { background-position: 260% 0; } }
+@keyframes mShake { 0%, 100% { transform: translateX(0) rotate(0); } 15% { transform: translateX(-6px) rotate(-6deg); } 35% { transform: translateX(6px) rotate(6deg); } 55% { transform: translateX(-5px) rotate(-4deg); } 75% { transform: translateX(4px) rotate(3deg); } }
+@keyframes mFlip { 0% { opacity: 0; transform: perspective(600px) rotateY(-110deg) scale(.35); } 60% { opacity: 1; } 100% { transform: perspective(600px) rotateY(0) scale(1); } }
