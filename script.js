@@ -4,10 +4,35 @@
   var $ = function (id) { return document.getElementById(id); };
 
   /* ---------- Toast ---------- */
-  var toastEl = $('toast'), toastT = 0;
+  var toastEl = $('toast'), toastMsg = document.createElement('span'), toastT = [], toastOpen = false;
+  toastMsg.className = 'toast-msg'; toastEl.textContent = ''; toastEl.appendChild(toastMsg);
+  var TOAST_CIRCLE = 48, TOAST_HOLD = 3000;
+  function toastAfter(ms, fn) { toastT.push(setTimeout(fn, ms)); }
+  function toastWidth() {
+    return Math.min(Math.ceil(toastMsg.offsetWidth), window.innerWidth - 32);
+  }
   function toast(msg) {
-    toastEl.textContent = msg; toastEl.classList.add('show');
-    clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+    toastT.forEach(clearTimeout); toastT = [];
+    toastMsg.textContent = msg;
+    toastEl.classList.remove('closing');
+    var resume = toastOpen; /* already a pill on screen: just morph to the new text */
+    toastOpen = true;
+    if (!resume) {
+      toastEl.classList.remove('has-msg');
+      toastEl.style.width = TOAST_CIRCLE + 'px';
+      void toastEl.offsetWidth;            /* commit the circle state before animating in */
+      toastEl.classList.add('show');       /* 1. circle zooms in */
+    } else {
+      toastEl.classList.remove('has-msg');
+    }
+    toastAfter(resume ? 0 : 380, function () { toastEl.style.width = toastWidth() + 'px'; });   /* 2. expands into the pill */
+    toastAfter(resume ? 350 : 800, function () { toastEl.classList.add('has-msg'); });           /* 3. message appears */
+    toastAfter((resume ? 350 : 800) + 250 + TOAST_HOLD, function () {                            /* 4. after 3s... */
+      toastEl.classList.add('closing');
+      toastEl.classList.remove('has-msg');                                                       /* message out */
+      toastAfter(200, function () { toastEl.style.width = TOAST_CIRCLE + 'px'; });               /* back into a circle */
+      toastAfter(620, function () { toastEl.classList.remove('show'); toastOpen = false; });     /* circle zooms away */
+    });
   }
 
   /* ---------- Language ---------- */
