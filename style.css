@@ -586,19 +586,6 @@ body.is-room .back-top { display: none; }
   body.is-room main { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 }
 
-/* Challenge portrait: same Uzio shader, with a self-contained illustrated fallback. */
-.challenge-mascot { position:relative; width:84px; height:84px; flex:none; isolation:isolate; }
-.challenge-mascot::before { content:""; position:absolute; inset:0; background:url('assets/challenge-uzio.svg') center/contain no-repeat; }
-.challenge-orb-canvas { position:absolute; width:135%; height:135%; left:-17.5%; top:-17.5%; opacity:0; pointer-events:none; }
-.challenge-mascot.rendered::before { visibility:hidden; }
-.challenge-mascot.rendered .challenge-orb-canvas { opacity:1; }
-@media (prefers-reduced-motion:no-preference) {
-  .challenge-mascot { animation:challengeFloat 4s ease-in-out infinite; }
-  .uzio-pick:has(button:active) .challenge-mascot { animation:challengeHop .35s ease-out; }
-}
-@keyframes challengeFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-4px); } }
-@keyframes challengeHop { 50% { transform:translateY(-7px) scale(1.05); } }
-
 /* Language accordion: glassy, staggered, reversible. */
 .menu-lang-indicator { display:flex; align-items:center; gap:5px; flex:none; }
 .menu-lang-code { display:inline-block; font-weight:750; font-size:14px; }
@@ -698,3 +685,27 @@ body.is-room .back-top { display: none; }
 }
 @keyframes eventShine { 0% { background-position: 130% 0; } 45%, 100% { background-position: -30% 0; } }
 @keyframes eventBtnGlow { 0%, 100% { box-shadow: 0 8px 22px color-mix(in srgb, var(--purple) 35%, transparent); } 50% { box-shadow: 0 8px 32px color-mix(in srgb, var(--purple) 70%, transparent); } }
+
+/* ---------- Streak card ---------- */
+.streak { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.streak-head { display: flex; align-items: center; gap: 16px; }
+.streak-flame { width: 56px; height: 56px; flex: none; display: grid; place-items: center; border-radius: 18px; color: #fff;
+  background: linear-gradient(160deg, #ffb340, var(--orange) 55%, #ff5e3a); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 8px 20px color-mix(in srgb, var(--orange) 45%, transparent); }
+.streak-flame svg { width: 30px; height: 30px; }
+.streak-head b { display: block; font-size: 22px; letter-spacing: -.02em; line-height: 1.2; }
+.streak-head .kicker { margin-bottom: 4px; }
+.streak-days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+.sd { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.sd .dot { width: 100%; max-width: 44px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--fill); color: #fff; }
+.sd .dot svg { width: 56%; height: 56%; }
+.sd small { font-size: 12px; font-weight: 600; color: var(--fg2); white-space: nowrap; }
+.sd-done .dot { background: linear-gradient(160deg, #ffb340, var(--orange)); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 4px 12px color-mix(in srgb, var(--orange) 40%, transparent); }
+.sd-today .dot { background: transparent; box-shadow: inset 0 0 0 2.5px var(--orange); }
+.sd-today small { color: var(--orange); font-weight: 700; }
+.streak .btn { align-self: flex-start; margin-top: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .sd-today .dot { animation: streakPulse 2s ease-in-out infinite; }
+  .streak-flame svg { transform-origin: 50% 90%; animation: flameFlicker 2.4s ease-in-out infinite; }
+}
+@keyframes streakPulse { 0%,100% { box-shadow: inset 0 0 0 2.5px var(--orange), 0 0 0 0 color-mix(in srgb, var(--orange) 45%, transparent); } 50% { box-shadow: inset 0 0 0 2.5px var(--orange), 0 0 0 7px color-mix(in srgb, var(--orange) 0%, transparent); } }
+@keyframes flameFlicker { 0%,100% { transform: scale(1) rotate(0); } 30% { transform: scale(1.06,1.1) rotate(-2deg); } 60% { transform: scale(.97,1.03) rotate(2deg); } }
