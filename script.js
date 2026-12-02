@@ -315,8 +315,8 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function chip(t, c) { return '<span class="chip" style="--c:' + c + '">' + t + '</span>'; }
   function bar(p, c, xp) { return '<div class="bar-track' + (xp ? ' uz-xp' : '') + '" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + p + '" aria-label="' + (xp ? 'XP' : 'Progress') + '"' + (c ? ' style="--c:' + c + '"' : '') + '><i style="--w:' + Math.max(0, Math.min(100, p)) + '%"></i></div>'; }
-  function tile(icon, title, desc, m1, m2, c, action) {
-    return '<button class="tile" type="button" style="--c:' + c + '" data-act="demo" data-v="' + action + '"><span class="app-icon">' + icon + '</span><b>' + title + '</b><small>' + desc + '</small><span class="metas"><span class="mini">' + m1 + '</span><span class="mini">' + m2 + '</span></span></button>';
+  function tile(icon, title, desc, m1, m2, c, action, go) {
+    return '<button class="tile" type="button" style="--c:' + c + '" data-act="' + (go ? 'goto' : 'demo') + '" data-v="' + (go || action) + '"><span class="app-icon">' + icon + '</span><b>' + title + '</b><small>' + desc + '</small><span class="metas"><span class="mini">' + m1 + '</span><span class="mini">' + m2 + '</span></span></button>';
   }
   var ST = { saved: { 1: true } };
 
@@ -326,10 +326,10 @@
       '<section class="card hero s12"><div><div class="kicker">Featured game</div><div class="hero-title">Neon Vault</div><p class="sub">Three rounds, one vault. You\'re already 60% of the way there.</p>' + bar(60) + '<div class="chips">' + chip('4 min left', '#fff') + chip('+120 XP', '#fff') + chip('2× combo', '#fff') + '</div></div><button class="btn white" type="button" data-act="demo" data-v="Continue Neon Vault" style="--c:var(--blue)">Keep playing</button></section>' +
       '<div class="sec s12">Find something to play</div>' +
       '<div class="s12 tiles">' +
-        tile('🎮', 'Play', 'Pick a game and go for a new high score.', '2–5 min', '+ XP', 'var(--pink)', 'Open Play') +
-        tile('🎁', 'Perks', 'See what you can get with your coins.', 'Rewards', 'Coins', 'var(--green)', 'Open Perks') +
-        tile('🎬', 'Watch', 'Game previews, tips and a few surprises.', 'New videos', '+ bonus', 'var(--purple)', 'Open Watch') +
-        tile('✨', 'Uzio AI', 'Ask Uzio to make you a challenge.', 'Custom challenges', 'Your choice', 'var(--orange)', 'Talk to Uzio') +
+        tile('🎮', 'Play', 'Pick a game and go for a new high score.', '2–5 min', '+ XP', 'var(--pink)', 'Open Play', 'play') +
+        tile('🎁', 'Perks', 'See what you can get with your coins.', 'Rewards', 'Coins', 'var(--green)', 'Open Perks', 'perks') +
+        tile('🎬', 'Watch', 'Game previews, tips and a few surprises.', 'New videos', '+ bonus', 'var(--purple)', 'Open Watch', 'watch') +
+        tile('✨', 'Uzio AI', 'Ask Uzio to make you a challenge.', 'Custom challenges', 'Your choice', 'var(--orange)', 'Talk to Uzio', 'uzio-ai') +
       '</div>' +
       '<section class="card s7 uzio-pick"><div class="challenge-mascot" aria-hidden="true"><canvas class="challenge-orb-canvas" width="224" height="224"></canvas></div><div class="info"><div class="kicker">A challenge from Uzio</div><b>Got 90 seconds?</b><p class="sub">I\'ll make it a little harder this time. Extra XP if you win.</p><button class="btn" type="button" data-act="open-uzio" style="--c:var(--green)">Challenge me →</button></div></section>' +
       '<section class="card s5"><h2>Today\'s tasks <span class="hint">2 of 3 done</span></h2>' + bar(67, 'var(--pink)') + '<div class="group" style="margin-top:16px;box-shadow:none;background:var(--fill)">' +
@@ -502,6 +502,7 @@
     var b = e.target.closest('[data-act]');
     if (!b) return;
     var act = b.getAttribute('data-act'), v = b.getAttribute('data-v'), id = +b.getAttribute('data-id');
+    if (act === 'goto') { location.hash = v; window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     if (act === 'demo') { toast(translateString('This activity is coming soon.')); return; }
     if (act === 'open-uzio') {
       if (window.UzioAI) { window.UzioAI.open(b.closest('.suggest') ? b.textContent.replace(/[“”"]/g, '').trim() : ''); if(b.closest('.uzio-pick') && window.UzioPersonality) setTimeout(function(){window.UzioPersonality.say('hard');},700); return; }
