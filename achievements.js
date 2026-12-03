@@ -182,10 +182,17 @@
     if (M) return;
     M = document.createElement('div'); M.className = 'bdg-modal'; M.setAttribute('inert', '');
     M.innerHTML = '<div class="bdg-back"></div><div class="bdg-fx"></div>' +
-      '<div class="bdg-card glass" role="dialog" aria-modal="true" aria-labelledby="bdgTitle"><div class="bdg-rays"></div>' +
+      '<div class="bdg-card glass" role="dialog" aria-modal="true" aria-labelledby="bdgTitle"><div class="bdg-aura"><span class="au-glow"></span><i class="au-r1"></i><i class="au-r2"></i><i class="au-r3"></i><span class="au-embers"></span></div>' +
       '<div class="bdg-hero"></div>' +
       '<div class="bdg-txt hold"><div class="bdg-kicker"></div><h3 id="bdgTitle"></h3><p class="bdg-desc"></p><div class="bdg-tag"></div><div class="bdg-prog" hidden><i></i></div></div>' +
       '<div class="bdg-actions hold"><button type="button" class="bdg-btn"></button><button type="button" class="bdg-ghost" hidden></button></div></div>';
+    /* embers for legendary badges: fixed random spread so they look natural */
+    var em = M.querySelector('.au-embers');
+    for (var k = 0; k < 24; k++) {
+      var e = document.createElement('i');
+      e.style.cssText = '--x:' + (4 + Math.random() * 92).toFixed(1) + '%;--s:' + (3 + Math.random() * 5).toFixed(1) + 'px;--d:' + (3.6 + Math.random() * 3.4).toFixed(2) + 's;--dl:-' + (Math.random() * 6).toFixed(2) + 's;--dx:' + ((Math.random() - .5) * 60).toFixed(0) + 'px';
+      em.appendChild(e);
+    }
     document.body.appendChild(M);
     hero = M.querySelector('.bdg-hero'); kicker = M.querySelector('.bdg-kicker'); ttl = M.querySelector('h3'); desc = M.querySelector('.bdg-desc');
     tagBox = M.querySelector('.bdg-tag'); prog = M.querySelector('.bdg-prog'); txt = M.querySelector('.bdg-txt'); actions = M.querySelector('.bdg-actions');
