@@ -3,6 +3,9 @@
    when the Perks view renders, so script.js needs no changes.
 
    Hooking up real game logic later:
+     UzioBadges.unlock('flawless')   -> mid-game: unlocks the badge and shows the glowing "Badge unlocked" pill;
+                                        tapping the pill opens the medal reveal. Several unlocks queue up.
+     UzioBadges.unlock('flawless', true) -> same, even if that badge was already opened (preview/testing)
      UzioBadges.reveal('flawless')   -> plays the unlock animation for that badge
      UzioBadges.reset()              -> makes the NEW badge sealed again (preview/testing)           */
 (function () {
@@ -29,6 +32,7 @@
     kLock:    ['Locked', 'Kilitli', 'Verrouillé', 'Gesperrt'],
     ok:       ['Awesome!', 'Harika!', 'Génial !', 'Super!'],
     close:    ['Close', 'Kapat', 'Fermer', 'Schließen'],
+    toast:    ['Badge unlocked', 'Rozet açıldı', 'Badge débloqué', 'Abzeichen freigeschaltet'],
     replay:   ['Replay animation', 'Animasyonu tekrarla', 'Rejouer l’animation', 'Animation wiederholen']
   };
   function T(k) { return UI[k][lang()]; }
@@ -74,6 +78,9 @@
     { id: 'boss',   i: 'shield',  c: '#5e5ce6', r: 'r', u: 0, p: ['0 / 1', 0], n: ['Boss Slayer', 'Boss Avcısı', 'Tueur de boss', 'Bossbezwinger'], d: ['Beat a boss challenge.', 'Bir boss mücadelesini yen.', 'Bats un défi de boss.', 'Besiege einen Boss.'] },
     { id: 'legend', i: 'trophy',  c: '#ffb800', r: 'l', u: 0, p: ['7 / 20', .35], n: ['Legend', 'Efsane', 'Légende', 'Legende'], d: ['Reach Level 20.', '20. seviyeye ulaş.', 'Atteins le niveau 20.', 'Erreiche Level 20.'] }
   ];
+  /* Badges unlocked during play are remembered, so the wall shows them on the next visit */
+  function stored(id) { try { return localStorage.getItem('uzio-badge-unlocked-' + id) === '1'; } catch (e) { return false; } }
+  BADGES.forEach(function (b) { if (!b.u && stored(b.id)) { b.u = 1; b.isNew = 1; } });
   var RAR = { c: 'common', r: 'rare', l: 'legendary' };
   var RC = { c: '#8e8e93', r: '#b44dff', l: '#ffa11a' };
 
@@ -254,6 +261,7 @@
     document.documentElement.style.overflow = htmlOverflow;
     setTimeout(function () { if (!M.classList.contains('open')) { M.setAttribute('inert', ''); fx.innerHTML = ''; } }, 480);
     if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+    pillAfterModal();
   }
 
   /* Re-render one wall card (e.g. after the sealed badge is opened) */
@@ -295,8 +303,77 @@
     }
   }
 
+  /* ---------- "Badge unlocked" pill: a glowing glass pill that appears mid-game; tap it for the reveal ---------- */
+  var PILL_MS = 6500, P, pillBtn, pillMedal, pillLbl, pillName, pillHint, pq = [], pCur = null, pTimer = 0, pGap = 0, pOverBy = 0;
+  var CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>';
+
+  function pillBuild() {
+    if (P) return;
+    P = document.createElement('div'); P.className = 'bdgt-wrap'; P.setAttribute('aria-live', 'polite'); P.setAttribute('aria-atomic', 'true');
+    P.innerHTML = '<button type="button" class="bdgt glass" inert><span class="bdgt-medal"></span>' +
+      '<span class="bdgt-txt"><span class="bdgt-l1"><span class="bdgt-lbl"></span><b class="bdgt-name"></b></span><small class="bdgt-hint"></small></span>' +
+      '<span class="bdgt-go">' + CHEV + '</span></button>';
+    document.body.appendChild(P);
+    pillBtn = P.firstChild; pillMedal = pillBtn.querySelector('.bdgt-medal'); pillLbl = pillBtn.querySelector('.bdgt-lbl');
+    pillName = pillBtn.querySelector('.bdgt-name'); pillHint = pillBtn.querySelector('.bdgt-hint');
+    pillBtn.addEventListener('click', pillOpen);
+    /* hovering or focusing the pill keeps it on screen */
+    function hold() { clearTimeout(pTimer); }
+    function release() { if (pCur) { clearTimeout(pTimer); pTimer = setTimeout(pillHide, 2500); } }
+    pillBtn.addEventListener('pointerenter', hold); pillBtn.addEventListener('pointerleave', release);
+    pillBtn.addEventListener('focus', hold); pillBtn.addEventListener('blur', release);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && pCur && !(M && M.classList.contains('open'))) pillHide();
+    });
+  }
+
+  function pillShow(b) { pq.push(b); if (!pCur && !(M && M.classList.contains('open'))) pillNext(); }
+
+  function pillNext() {
+    var b = pq.shift(); if (!b) { pCur = null; return; }
+    pillBuild(); pCur = b; clearTimeout(pTimer); clearTimeout(pGap);
+    pillBtn.style.setProperty('--c', b.c);
+    pillBtn.className = 'bdgt glass' + (b.r !== 'c' ? ' is-rare' : '');
+    pillMedal.innerHTML = wrapHTML(b, 'open');
+    pillLbl.textContent = T('toast') + ': '; pillName.textContent = b.n[lang()]; pillHint.textContent = T('tap');
+    pillBtn.setAttribute('aria-label', T('toast') + ': ' + b.n[lang()] + '. ' + T('tap'));
+    pillBtn.removeAttribute('inert');
+    void pillBtn.offsetWidth;                         /* commit the hidden state so the entrance animates */
+    pillBtn.classList.add('on');
+    pTimer = setTimeout(pillHide, PILL_MS);
+  }
+
+  function pillHide(next) {
+    if (!pCur || !P) return;
+    clearTimeout(pTimer); pCur = null;
+    pillBtn.classList.remove('on'); pillBtn.setAttribute('inert', '');
+    if (next !== false) pGap = setTimeout(pillNext, 450);   /* small breather before the next queued badge */
+  }
+
+  function pillOpen() {
+    var b = pCur; if (!b) return;
+    pillHide(false);
+    openModal(b, sealed(b), null);                    /* the sealed medal plays the full reveal */
+  }
+  function pillAfterModal() { if (pq.length && !pCur) { clearTimeout(pGap); pGap = setTimeout(pillNext, 600); } }
+
+  function updateCount() {
+    var small = document.querySelector('.ach-sec small'); if (!small) return;
+    small.textContent = BADGES.filter(function (b) { return b.u; }).length + ' ' + T('of') + ' ' + BADGES.length + ' ' + T('unlocked');
+  }
+  function unlock(id, force) {
+    var b = byId(id); if (!b) return;
+    if (b.u && !sealed(b) && !force) return;          /* already unlocked and opened: nothing new to announce */
+    if (!b.u) { b.u = 1; b.isNew = 1; try { localStorage.setItem('uzio-badge-unlocked-' + id, '1'); } catch (e) {} }
+    if (force) { b.isNew = 1; try { localStorage.removeItem('uzio-badge-seen-' + id); } catch (e) {} }
+    refreshCard(b); updateCount();
+    if (pCur === b || pq.indexOf(b) !== -1) return;   /* already announcing it */
+    pillShow(b);
+  }
+
   /* ---------- Public API ---------- */
   window.UzioBadges = {
+    unlock: unlock,
     reveal: function (id) { var b = byId(id); if (b) { b.u = 1; openModal(b, true); } },
     reset: function () { BADGES.forEach(function (b) { if (b.isNew) { try { localStorage.removeItem('uzio-badge-seen-' + b.id); } catch (e) {} refreshCard(b); } }); }
   };
