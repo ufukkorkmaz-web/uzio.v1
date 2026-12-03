@@ -190,3 +190,56 @@
 @keyframes mFlow { to { background-position: 260% 0; } }
 @keyframes mShake { 0%, 100% { transform: translateX(0) rotate(0); } 15% { transform: translateX(-6px) rotate(-6deg); } 35% { transform: translateX(6px) rotate(6deg); } 55% { transform: translateX(-5px) rotate(-4deg); } 75% { transform: translateX(4px) rotate(3deg); } }
 @keyframes mFlip { 0% { opacity: 0; transform: perspective(600px) rotateY(-110deg) scale(.35); } 60% { opacity: 1; } 100% { transform: perspective(600px) rotateY(0) scale(1); } }
+
+
+/* ============================================================
+   "Badge unlocked" pill: glass pill with a soft glow in the badge colour.
+   Different from the dark circle-to-pill message toast: it slides up, carries the medal, and is tappable.
+   ============================================================ */
+.bdgt-wrap { position: fixed; z-index: 210; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); max-width: calc(100vw - 32px); pointer-events: none; }
+.glass.bdgt {
+  --c: #ff2d75;
+  position: relative; display: flex; align-items: center; gap: 12px; max-width: 100%; padding: 8px 12px 8px 8px; border: 0; border-radius: 999px;
+  font: inherit; color: var(--fg); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 20%, transparent), color-mix(in srgb, var(--c) 6%, transparent) 85%), var(--glass);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--c) 55%, transparent),
+    inset 0 1.5px 0 var(--spec),
+    0 0 20px color-mix(in srgb, var(--c) 50%, transparent),
+    0 0 60px color-mix(in srgb, var(--c) 28%, transparent),
+    var(--glass-shadow);
+  opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(26px) scale(.88); transform-origin: 50% 100%;
+  transition: opacity .25s ease, transform .35s cubic-bezier(.5, 0, .75, 0), visibility 0s linear .35s;
+}
+.glass.bdgt.on { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition: opacity .3s ease, transform .6s var(--spring), visibility 0s; }
+.glass.bdgt:hover { transform: translateY(-2px) scale(1.02); }
+.glass.bdgt:active { transform: scale(.98); }
+.glass.bdgt:focus-visible { outline: 2.5px solid var(--c); outline-offset: 3px; }
+/* breathing outer glow */
+.bdgt::after { content: ""; position: absolute; inset: -4px; border-radius: inherit; pointer-events: none; z-index: -1; box-shadow: 0 0 34px 6px color-mix(in srgb, var(--c) 55%, transparent); opacity: .45; }
+.bdgt-medal { flex: none; display: grid; place-items: center; }
+.bdgt-medal .m-wrap { --s: 42px; }
+.bdgt-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.bdgt-l1 { font-size: 15px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bdgt-lbl { color: var(--fg2); font-weight: 600; }
+.bdgt-name { font-weight: 800; color: var(--fg); }
+.bdgt-hint { font-size: 12px; font-weight: 600; color: color-mix(in srgb, var(--c) 78%, var(--fg2)); white-space: nowrap; }
+.bdgt-go { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; margin-left: 2px; background: color-mix(in srgb, var(--c) 22%, transparent); color: var(--c); }
+.bdgt-go svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+/* rare and legendary: a slow light sweep across the glass */
+.bdgt.is-rare::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .34) 50%, transparent 60%) no-repeat; background-size: 300% 100%; background-position: 130% 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .bdgt.on::after { animation: bdgtGlow 2.6s ease-in-out infinite; }
+  .bdgt.on .bdgt-medal { animation: bdgtMedal .8s var(--spring) .12s backwards; }
+  .bdgt.on .bdgt-go { animation: bdgtNudge 2s ease-in-out 1.2s infinite; }
+  .bdgt.is-rare.on::before { animation: bdgtSheen 3.4s ease-in-out .9s infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass.bdgt, .glass.bdgt.on { transform: none; transition: opacity .2s ease, visibility 0s linear .2s; }
+}
+@keyframes bdgtGlow { 0%, 100% { opacity: .3; } 50% { opacity: .75; } }
+@keyframes bdgtMedal { from { transform: scale(.2) rotate(-50deg); opacity: 0; } }
+@keyframes bdgtNudge { 0%, 70%, 100% { transform: translateX(0); } 85% { transform: translateX(3px); } }
+@keyframes bdgtSheen { 0% { background-position: 130% 0; } 45%, 100% { background-position: -30% 0; } }
+@media (max-width: 760px) { .bdgt-wrap { bottom: calc(168px + env(safe-area-inset-bottom, 0px)); } }
