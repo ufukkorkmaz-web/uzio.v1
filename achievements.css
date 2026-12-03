@@ -168,7 +168,21 @@
 .bdg-prog { height: 8px; border-radius: 99px; background: var(--fill2, var(--fill)); overflow: hidden; margin: 12px auto 2px; width: 70%; }
 .bdg-prog i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--c); transition: width 1s var(--smooth) .3s; }
 .m-wrap.shake { animation: mShake .5s ease-in-out; }
-.m-wrap.flipin { animation: mFlip .95s var(--spring) backwards; }
+.m-wrap.flipin { animation: mFlip var(--flip, 950ms) var(--spring) backwards; }
+
+/* the card grows out of the wall: it is already in place, the animation (JS) carries it there */
+.bdg-modal.flip .bdg-card { transition: none; opacity: 1; transform: none; }
+.medal.away { visibility: hidden; }
+
+/* each rarity gets its own stage */
+.bdg-modal[data-rar="c"].reveal .bdg-rays { opacity: .28; }
+.bdg-modal[data-rar="l"] .bdg-back { transition: opacity .4s ease, background .9s ease; }
+.bdg-modal[data-rar="l"].reveal .bdg-back { background: radial-gradient(circle at 50% 40%, rgba(110, 72, 0, .55), rgba(6, 6, 16, .84) 72%); }
+.bdg-modal[data-rar="l"].reveal .bdg-rays { opacity: .95; animation-duration: 8s; }
+.bdg-glow { position: absolute; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, color-mix(in srgb, var(--c) 80%, #fff), color-mix(in srgb, var(--c) 30%, transparent) 40%, transparent 68%); }
+.bdg-beam { position: absolute; top: 0; bottom: 0; width: 140px; pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 246, 205, .95) 50%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 26%, #000 74%, transparent); mask-image: linear-gradient(180deg, transparent, #000 26%, #000 74%, transparent); }
 
 /* particles / rings / flash live in .bdg-fx, positioned by JS */
 .bdg-fx { position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
