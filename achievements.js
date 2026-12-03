@@ -27,6 +27,7 @@
     mystery:  ['New badge!', 'Yeni rozet!', 'Nouveau badge !', 'Neues Abzeichen!'],
     tap:      ['Tap to reveal', 'Açmak için dokun', 'Touche pour révéler', 'Zum Aufdecken tippen'],
     kRare:    ['Rare badge unlocked!', 'Nadir rozet açıldı!', 'Badge rare débloqué !', 'Seltenes Abzeichen freigeschaltet!'],
+    kLeg:     ['Legendary badge unlocked!', 'Efsanevi rozet açıldı!', 'Badge légendaire débloqué !', 'Legendäres Abzeichen freigeschaltet!'],
     kBadge:   ['Badge unlocked!', 'Rozet açıldı!', 'Badge débloqué !', 'Abzeichen freigeschaltet!'],
     kUnl:     ['Unlocked', 'Açıldı', 'Débloqué', 'Freigeschaltet'],
     kLock:    ['Locked', 'Kilitli', 'Verrouillé', 'Gesperrt'],
@@ -190,7 +191,7 @@
     tagBox = M.querySelector('.bdg-tag'); prog = M.querySelector('.bdg-prog'); txt = M.querySelector('.bdg-txt'); actions = M.querySelector('.bdg-actions');
     okBtn = M.querySelector('.bdg-btn'); replayBtn = M.querySelector('.bdg-ghost'); fx = M.querySelector('.bdg-fx');
     okBtn.addEventListener('click', closeModal);
-    replayBtn.addEventListener('click', function () { if (cur && !busy) start(cur, true); });
+    replayBtn.addEventListener('click', function () { if (cur && !busy) { lead = 0; start(cur, true); } });
     M.querySelector('.bdg-back').addEventListener('click', closeModal);
     document.addEventListener('keydown', function (e) {
       if (!M.classList.contains('open')) return;
@@ -213,7 +214,7 @@
     var L = lang(), locked = !b.u, rare = b.r !== 'c';
     M.style.setProperty('--c', b.c);
     kicker.className = 'bdg-kicker' + (mode === 'reveal' && rare ? ' rare' : '');
-    kicker.textContent = mode === 'reveal' ? (rare ? T('kRare') : T('kBadge')) : locked ? T('kLock') : T('kUnl');
+    kicker.textContent = mode === 'reveal' ? (b.r === 'l' ? T('kLeg') : rare ? T('kRare') : T('kBadge')) : locked ? T('kLock') : T('kUnl');
     ttl.textContent = b.n[L]; desc.textContent = b.d[L];
     tagBox.innerHTML = tagHTML(b, locked);
     prog.hidden = !locked;
@@ -224,40 +225,115 @@
   }
   function showUI() { txt.classList.remove('hold'); actions.classList.remove('hold'); }
 
-  function openModal(b, reveal, origin) {
+  /* How long each rarity's show lasts (ms): when the sealed medal shakes, when it bursts open, when the text arrives */
+  var SHOW = {
+    c: { shake: 280,  big: 650,  ui: 1150, flip: 700,  parts: 16 },
+    r: { shake: 650,  big: 1250, ui: 1950, flip: 950,  parts: 38 },
+    l: { shake: 0,    big: 2000, ui: 3700, flip: 1500, parts: 84 }
+  };
+  var lead = 0, fromCard = false;   /* lead: extra wait while the card grows out of the wall */
+
+  function boxOf(el) {
+    if (!el || !el.getBoundingClientRect) return null;
+    var r = el.getBoundingClientRect();
+    return (r.width < 4 || r.height < 4 || r.bottom < 0 || r.top > innerHeight) ? null : r;
+  }
+  /* transform that makes the modal card sit exactly on top of `fr` (a wall card scales to its size; anything else starts small) */
+  function flipFrom(fr, to, cardLike) {
+    var sc = cardLike ? Math.min(1, fr.width / to.width) : .34;
+    var dx = (fr.left + fr.width / 2) - (to.left + to.width / 2), dy = (fr.top + fr.height / 2) - (to.top + to.height / 2);
+    return 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
+  }
+
+  function openModal(b, reveal, origin, rect) {
     build(); clearTimers(); cur = b; lastFocus = origin || document.activeElement;
+    var wall = origin && origin.classList && origin.classList.contains('medal') ? origin : null;
+    var fr = rect || boxOf(wall);                       /* measure before the page scroll is locked */
+    var grow = !!fr && !reduce;
+    fromCard = grow && !!wall && !rect; lead = grow ? 380 : 0;
+    document.querySelectorAll('.medal.away').forEach(function (m) { m.classList.remove('away'); });
     htmlOverflow = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
+    if (grow) M.classList.add('flip');                  /* the card is laid out in its final place straight away */
     M.removeAttribute('inert'); M.classList.add('open'); M.setAttribute('aria-hidden', 'false');
     start(b, reveal);
+    if (grow) {
+      var card = M.querySelector('.bdg-card'), to = card.getBoundingClientRect(), from = flipFrom(fr, to, fromCard);
+      if (fromCard) wall.classList.add('away');         /* the wall card "becomes" the modal */
+      card.animate([
+        { transform: from, opacity: 0 },
+        { transform: from, opacity: 1, offset: .14 },
+        { transform: 'none', opacity: 1 }
+      ], { duration: 540, easing: 'cubic-bezier(.2,.85,.25,1.04)' }).onfinish = function () { M.classList.remove('flip'); };
+    }
     setTimeout(function () { if (!actions.classList.contains('hold')) okBtn.focus({ preventScroll: true }); }, 60);
+  }
+
+  /* Legendary build-up: the sealed medal trembles harder and harder while a glow swells behind it */
+  function charge(w) {
+    if (!w) return;
+    var r = w.getBoundingClientRect(), mr = M.getBoundingClientRect(), x = r.left + r.width / 2 - mr.left, y = r.top + r.height / 2 - mr.top, d = r.width * 3.2;
+    var g = document.createElement('i'); g.className = 'bdg-glow';
+    g.style.cssText = 'left:' + (x - d / 2) + 'px;top:' + (y - d / 2) + 'px;width:' + d + 'px;height:' + d + 'px';
+    fx.appendChild(g);
+    g.animate([{ transform: 'scale(.2)', opacity: 0 }, { transform: 'scale(1)', opacity: .9 }], { duration: SHOW.l.big - 100, easing: 'cubic-bezier(.5,0,.9,.4)', fill: 'forwards' });
+    var N = 28, fr = [];
+    for (var i = 0; i <= N; i++) {
+      var k = i / N, a = 1 + k * k * 11, sg = i % 2 ? 1 : -1;
+      fr.push({ offset: k, transform: 'translate(' + (sg * a * (.6 + Math.random() * .6)).toFixed(1) + 'px,' + ((Math.random() - .5) * a * .6).toFixed(1) + 'px) rotate(' + (sg * a * .5).toFixed(1) + 'deg) scale(' + (1 + k * .08).toFixed(3) + ')' });
+    }
+    w.animate(fr, { duration: SHOW.l.big - 80, easing: 'linear', fill: 'forwards' });
+  }
+  function beam(x) {
+    var e = document.createElement('i'); e.className = 'bdg-beam'; e.style.left = (x - 70) + 'px'; fx.appendChild(e);
+    e.animate([{ transform: 'scaleX(0)', opacity: 0 }, { transform: 'scaleX(1)', opacity: 1, offset: .25 }, { transform: 'scaleX(.3)', opacity: 0 }], { duration: 1400, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = function () { e.remove(); };
+  }
+  function kick() {   /* the whole card jolts when a legendary lands */
+    M.querySelector('.bdg-card').animate([
+      { transform: 'translate(0,0)' }, { transform: 'translate(-8px,4px)' }, { transform: 'translate(7px,-5px)' }, { transform: 'translate(-4px,3px)' }, { transform: 'translate(2px,-1px)' }, { transform: 'none' }
+    ], { duration: 560, easing: 'ease-out' });
   }
 
   function start(b, reveal) {
     clearTimers(); fx.innerHTML = ''; M.classList.remove('reveal'); busy = false;
+    M.setAttribute('data-rar', b.r);
     txt.classList.add('hold'); actions.classList.add('hold');
     if (!reveal) {
       hero.innerHTML = wrapHTML(b, b.u ? 'open' : 'locked'); fillText(b, 'detail');
-      later(showUI, 250); later(function () { okBtn.focus({ preventScroll: true }); }, 300);
+      later(showUI, 250 + lead); later(function () { okBtn.focus({ preventScroll: true }); }, 300 + lead);
       return;
     }
     if (reduce) { hero.innerHTML = wrapHTML(b, 'open'); fillText(b, 'reveal'); M.classList.add('reveal'); markSeen(b.id); refreshCard(b); showUI(); okBtn.focus({ preventScroll: true }); return; }
     busy = true;
+    var S = SHOW[b.r] || SHOW.r;
+    fillText(b, 'reveal');                              /* still hidden (.hold), but the card gets its final size now */
     hero.innerHTML = wrapHTML(b, 'sealed');
-    later(function () { var w = hero.querySelector('.m-wrap'); if (w) w.classList.add('shake'); }, 650);
+    if (b.r === 'l') later(function () { charge(hero.querySelector('.m-wrap')); }, lead);
+    else later(function () { var w = hero.querySelector('.m-wrap'); if (w) w.classList.add('shake'); }, S.shake + lead);
     later(function () { /* the big moment */
       hero.innerHTML = wrapHTML(b, 'open');
-      var w = hero.querySelector('.m-wrap'); w.classList.add('flipin');
+      var w = hero.querySelector('.m-wrap'); w.style.setProperty('--flip', S.flip + 'ms'); w.classList.add('flipin');
       var r = w.getBoundingClientRect(), mr = M.getBoundingClientRect(), x = r.left + r.width / 2 - mr.left, y = r.top + r.height / 2 - mr.top;
-      M.classList.add('reveal'); flash(x, y, r.width); burst(x, y, b);
+      fx.querySelectorAll('.bdg-glow').forEach(function (g) { g.animate([{ opacity: .9 }, { opacity: 0 }], { duration: 700, fill: 'forwards' }); });
+      M.classList.add('reveal'); flash(x, y, r.width, b); burst(x, y, b);
+      if (b.r === 'l') { beam(x); kick(); }
       fillText(b, 'reveal'); markSeen(b.id); refreshCard(b);
-    }, 1250);
-    later(function () { showUI(); busy = false; okBtn.focus({ preventScroll: true }); }, 1950);
+    }, S.big + lead);
+    later(function () { showUI(); busy = false; okBtn.focus({ preventScroll: true }); }, S.ui + lead);
   }
 
   function closeModal() {
     if (!M || !M.classList.contains('open')) return;
     if (cur && cur.isNew && busy) { markSeen(cur.id); refreshCard(cur); }
-    clearTimers(); busy = false; M.classList.remove('open', 'reveal'); M.setAttribute('aria-hidden', 'true');
+    /* shrink back into the wall card it came from */
+    var home = fromCard && !reduce && cur ? document.querySelector('.medal[data-id="' + cur.id + '"]') : null, hb = boxOf(home);
+    if (hb) {
+      var card = M.querySelector('.bdg-card'), tf = flipFrom(hb, card.getBoundingClientRect(), true);
+      card.animate([{ transform: 'none', opacity: 1 }, { transform: tf, opacity: 1, offset: .86 }, { transform: tf, opacity: 0 }], { duration: 400, easing: 'cubic-bezier(.4,0,.15,1)' });
+      setTimeout(function () { home.classList.remove('away'); }, 330);
+    } else {
+      document.querySelectorAll('.medal.away').forEach(function (m) { m.classList.remove('away'); });
+    }
+    clearTimers(); busy = false; fromCard = false; M.classList.remove('open', 'reveal', 'flip'); M.setAttribute('aria-hidden', 'true');
     document.documentElement.style.overflow = htmlOverflow;
     setTimeout(function () { if (!M.classList.contains('open')) { M.setAttribute('inert', ''); fx.innerHTML = ''; } }, 480);
     if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
@@ -268,17 +344,18 @@
   function refreshCard(b) {
     var old = document.querySelector('.medal[data-id="' + b.id + '"]'); if (!old) return;
     var idx = BADGES.indexOf(b), t = document.createElement('div'); t.innerHTML = cardHTML(b, idx);
-    var nu = t.firstChild; nu.classList.add('in'); old.parentNode.replaceChild(nu, old);
+    var nu = t.firstChild; nu.classList.add('in'); if (fromCard && M && M.classList.contains('open') && cur === b) nu.classList.add('away'); old.parentNode.replaceChild(nu, old);
     setTimeout(function () { var sh = nu.querySelector('.m-shine'); if (sh) sh.classList.add('sweep'); }, 500);
   }
 
   /* ---------- Reveal effects ---------- */
-  function flash(x, y, size) {
-    var f = document.createElement('i'); f.className = 'bdg-flash'; var s = size * 1.6;
+  function flash(x, y, size, b) {
+    var leg = b && b.r === 'l', com = b && b.r === 'c';
+    var f = document.createElement('i'); f.className = 'bdg-flash'; var s = size * (leg ? 2.4 : 1.6);
     f.style.cssText = 'left:' + (x - s / 2) + 'px;top:' + (y - s / 2) + 'px;width:' + s + 'px;height:' + s + 'px';
     fx.appendChild(f);
-    f.animate([{ transform: 'scale(.2)', opacity: 1 }, { transform: 'scale(2.6)', opacity: 0 }], { duration: 700, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = function () { f.remove(); };
-    [0, 140].forEach(function (delay) {
+    f.animate([{ transform: 'scale(.2)', opacity: 1 }, { transform: 'scale(' + (leg ? 4.2 : 2.6) + ')', opacity: 0 }], { duration: leg ? 1100 : 700, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = function () { f.remove(); };
+    (leg ? [0, 160, 340] : com ? [0] : [0, 140]).forEach(function (delay) {
       var r = document.createElement('i'); r.className = 'bdg-ring'; var d = size * .9;
       r.style.cssText = 'left:' + (x - d / 2) + 'px;top:' + (y - d / 2) + 'px;width:' + d + 'px;height:' + d + 'px';
       fx.appendChild(r);
@@ -286,20 +363,20 @@
     });
   }
   function burst(x, y, b) {
-    var rare = b.r !== 'c', n = rare ? 38 : 18;
-    var pal = rare ? ['#ff7ad9', '#ffd56e', '#8dffb8', '#6fd0ff', '#b88cff', '#ffffff'] : ['#ffffff', '#ffe08a', b.c, b.c];
+    var rare = b.r !== 'c', leg = b.r === 'l', n = (SHOW[b.r] || SHOW.r).parts;
+    var pal = leg ? ['#fff7d6', '#ffd56e', '#ffb800', '#ffa11a', '#ffffff', '#ffe9a8'] : rare ? ['#ff7ad9', '#ffd56e', '#8dffb8', '#6fd0ff', '#b88cff', '#ffffff'] : ['#ffffff', '#ffe08a', b.c, b.c];
     var shapes = ['star', 'star', 'dot', 'bar'];
     for (var i = 0; i < n; i++) {
       var p = document.createElement('i'), sh = shapes[i % shapes.length], sz = 7 + Math.random() * (rare ? 11 : 8);
       p.className = 'bdg-p ' + sh;
       p.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + sz + 'px;height:' + (sh === 'bar' ? sz * .45 : sz) + 'px;background:' + pal[i % pal.length];
       fx.appendChild(p);
-      var a = Math.random() * Math.PI * 2, dist = (rare ? 110 : 80) + Math.random() * (rare ? 190 : 110), dx = Math.cos(a) * dist, dy = Math.sin(a) * dist - 30, rot = (Math.random() - .5) * 720;
+      var a = Math.random() * Math.PI * 2, dist = (leg ? 150 : rare ? 110 : 80) + Math.random() * (leg ? 280 : rare ? 190 : 110), dx = Math.cos(a) * dist, dy = Math.sin(a) * dist - 30, rot = (Math.random() - .5) * 720;
       p.animate([
         { transform: 'translate(-50%,-50%) scale(.2) rotate(0deg)', opacity: 1 },
         { transform: 'translate(calc(-50% + ' + dx + 'px),calc(-50% + ' + dy + 'px)) scale(1) rotate(' + rot * .6 + 'deg)', opacity: 1, offset: .55 },
         { transform: 'translate(calc(-50% + ' + dx * 1.1 + 'px),calc(-50% + ' + (dy + 110) + 'px)) scale(.4) rotate(' + rot + 'deg)', opacity: 0 }
-      ], { duration: 1100 + Math.random() * 900, easing: 'cubic-bezier(.12,.7,.3,1)', delay: Math.random() * 120, fill: 'backwards' }).onfinish = (function (el) { return function () { el.remove(); }; })(p);
+      ], { duration: (leg ? 2200 : 1100) + Math.random() * (leg ? 1600 : 900), easing: 'cubic-bezier(.12,.7,.3,1)', delay: Math.random() * 120, fill: 'backwards' }).onfinish = (function (el) { return function () { el.remove(); }; })(p);
     }
   }
 
@@ -352,8 +429,9 @@
 
   function pillOpen() {
     var b = pCur; if (!b) return;
+    var box = pillBtn.getBoundingClientRect();
     pillHide(false);
-    openModal(b, sealed(b), null);                    /* the sealed medal plays the full reveal */
+    openModal(b, sealed(b), null, box);                    /* the sealed medal plays the full reveal */
   }
   function pillAfterModal() { if (pq.length && !pCur) { clearTimeout(pGap); pGap = setTimeout(pillNext, 600); } }
 
