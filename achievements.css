@@ -282,3 +282,156 @@
 @keyframes auDriftB { from { transform: translateX(8%) rotate(6deg) scaleY(1.1); } to { transform: translateX(-9%) rotate(-5deg) scaleY(.85); } }
 @keyframes auEmber { 0% { transform: translate(0, 0) scale(.7); opacity: 0; } 12% { opacity: 1; } 70% { opacity: .85; } 100% { transform: translate(var(--dx), -470px) scale(.2); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .au-glow, .au-r1, .au-r2, .au-r3, .au-embers i { animation: none !important; } .au-embers { display: none !important; } }
+
+/* ============================================================
+   Holographic foil cards (unlocked badges)
+   Medal colours are untouched; only the card background changes.
+   Layered so that if a browser rejects the fancy parts, a plain rainbow foil still shows.
+   Remove this block to go back to the glass look.
+   ============================================================ */
+.medal.is-unlocked:not(.is-sealed) {
+  --foil-x: 0%; --foil-y: 50%;
+  isolation: isolate;
+  color: #1c1c24;
+  background-color: #e8e8f1;
+  /* 1) base foil: plain colours only */
+  background-image:
+    radial-gradient(ellipse 70% 45% at 18% 78%, rgba(255, 170, 90, .55), transparent 70%),
+    radial-gradient(ellipse 65% 40% at 85% 62%, rgba(90, 150, 255, .5), transparent 70%),
+    radial-gradient(ellipse 60% 35% at 70% 12%, rgba(255, 150, 210, .5), transparent 70%),
+    radial-gradient(ellipse 60% 35% at 15% 25%, rgba(120, 235, 190, .5), transparent 70%),
+    linear-gradient(135deg, #ffd6ea 0%, #ffe8bd 15%, #d6ffd0 30%, #bfeeff 45%, #d5c6ff 60%, #ffcfe8 75%, #fff0c0 90%, #c9ecff 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 240% 240%;
+  background-position: 0 0, 0 0, 0 0, 0 0, var(--foil-x) var(--foil-y);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 0 0 1px rgba(255, 255, 255, .45), 0 10px 26px rgba(0, 0, 0, .12);
+  transition: transform .5s var(--spring), box-shadow .3s ease, background-position .9s ease;
+}
+/* 2) a hint of each badge's own colour behind the medal */
+@supports (color: color-mix(in srgb, red, blue)) {
+  .medal.is-unlocked:not(.is-sealed) {
+    background-image:
+      radial-gradient(circle at 50% 24%, color-mix(in srgb, var(--c) 30%, transparent), transparent 62%),
+      radial-gradient(ellipse 70% 45% at 18% 78%, rgba(255, 170, 90, .55), transparent 70%),
+      radial-gradient(ellipse 65% 40% at 85% 62%, rgba(90, 150, 255, .5), transparent 70%),
+      radial-gradient(ellipse 60% 35% at 70% 12%, rgba(255, 150, 210, .5), transparent 70%),
+      radial-gradient(ellipse 60% 35% at 15% 25%, rgba(120, 235, 190, .5), transparent 70%),
+      linear-gradient(135deg, #ffd6ea 0%, #ffe8bd 15%, #d6ffd0 30%, #bfeeff 45%, #d5c6ff 60%, #ffcfe8 75%, #fff0c0 90%, #c9ecff 100%);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 240% 240%;
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0, var(--foil-x) var(--foil-y);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 0 0 1px rgba(255, 255, 255, .45), 0 10px 26px color-mix(in srgb, var(--c) 22%, rgba(0, 0, 0, .12));
+  }
+}
+/* 3) grain + moving light streak, on their own layer behind the content */
+.medal.is-unlocked:not(.is-sealed)::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background-image:
+    linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .7) 44%, rgba(255, 255, 255, 0) 58%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 260% 100%, 180px 180px;
+  background-position: var(--foil-x) 0, 0 0;
+  transition: background-position .9s ease;
+}
+.medal.is-unlocked:not(.is-sealed) b { color: #1c1c24; }
+.medal.is-unlocked:not(.is-sealed) small { color: #4b4b5a; }
+/* "Common" tag: readable on the light foil in both themes */
+.medal.is-unlocked:not(.is-sealed) .m-tag.t-c { color: #3b3b4a; background: rgba(255, 255, 255, .6); }
+
+/* tilt the light on hover */
+.medal.is-unlocked:not(.is-sealed):hover,
+.medal.rar-rare.is-unlocked:not(.is-sealed):hover,
+.medal.rar-legendary.is-unlocked:not(.is-sealed):hover {
+  --foil-x: 100%; --foil-y: 20%;
+  background-color: #e8e8f1;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 0 0 1px rgba(255, 255, 255, .55), 0 16px 34px rgba(0, 0, 0, .16);
+}
+.medal.rar-legendary.is-unlocked:not(.is-sealed) { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 0 30px rgba(255, 190, 60, .35), 0 10px 26px rgba(0, 0, 0, .12); }
+@media (prefers-reduced-motion: reduce) { .medal.is-unlocked:not(.is-sealed), .medal.is-unlocked:not(.is-sealed)::after { transition: none; } }
+
+/* ---------- Dark theme: dark holographic foil ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .medal.is-unlocked:not(.is-sealed) {
+    color: #f4f4fa;
+    background-color: #17171f;
+    background-image:
+      radial-gradient(ellipse 70% 45% at 18% 78%, rgba(255, 140, 60, .34), transparent 70%),
+      radial-gradient(ellipse 65% 40% at 85% 62%, rgba(60, 120, 255, .38), transparent 70%),
+      radial-gradient(ellipse 60% 35% at 70% 12%, rgba(255, 90, 190, .32), transparent 70%),
+      radial-gradient(ellipse 60% 35% at 15% 25%, rgba(40, 210, 160, .30), transparent 70%),
+      linear-gradient(135deg, #2c1a3c 0%, #3a2a24 15%, #1c3a2f 30%, #17344a 45%, #2e2458 60%, #3c1d38 75%, #3a3320 90%, #173048 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 0 0 1px rgba(255, 255, 255, .08), 0 10px 26px rgba(0, 0, 0, .4);
+  }
+  @supports (color: color-mix(in srgb, red, blue)) {
+    :root:not([data-theme="light"]) .medal.is-unlocked:not(.is-sealed) {
+      background-image:
+        radial-gradient(circle at 50% 24%, color-mix(in srgb, var(--c) 26%, transparent), transparent 62%),
+        radial-gradient(ellipse 70% 45% at 18% 78%, rgba(255, 140, 60, .34), transparent 70%),
+        radial-gradient(ellipse 65% 40% at 85% 62%, rgba(60, 120, 255, .38), transparent 70%),
+        radial-gradient(ellipse 60% 35% at 70% 12%, rgba(255, 90, 190, .32), transparent 70%),
+        radial-gradient(ellipse 60% 35% at 15% 25%, rgba(40, 210, 160, .30), transparent 70%),
+        linear-gradient(135deg, #2c1a3c 0%, #3a2a24 15%, #1c3a2f 30%, #17344a 45%, #2e2458 60%, #3c1d38 75%, #3a3320 90%, #173048 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 0 0 1px rgba(255, 255, 255, .08), 0 10px 26px color-mix(in srgb, var(--c) 18%, rgba(0, 0, 0, .4));
+    }
+  }
+  :root:not([data-theme="light"]) .medal.is-unlocked:not(.is-sealed)::after {
+    background-image:
+      linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .16) 44%, rgba(255, 255, 255, 0) 58%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .4 -.14'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  :root:not([data-theme="light"]) .medal.is-unlocked:not(.is-sealed) b { color: #f4f4fa; }
+  :root:not([data-theme="light"]) .medal.is-unlocked:not(.is-sealed) small { color: #b6b6c8; }
+  :root:not([data-theme="light"]) .medal.is-unlocked:not(.is-sealed) .m-tag.t-c { color: #e4e4f0; background: rgba(255, 255, 255, .12); }
+  :root:not([data-theme="light"]) .medal.is-unlocked:not(.is-sealed):hover,
+  :root:not([data-theme="light"]) .medal.rar-rare.is-unlocked:not(.is-sealed):hover,
+  :root:not([data-theme="light"]) .medal.rar-legendary.is-unlocked:not(.is-sealed):hover {
+    background-color: #17171f;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 0 0 1px rgba(255, 255, 255, .12), 0 16px 34px rgba(0, 0, 0, .5), 0 0 30px rgba(255, 255, 255, .06);
+  }
+  :root:not([data-theme="light"]) .medal.rar-legendary.is-unlocked:not(.is-sealed) { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 30px rgba(255, 190, 60, .28), 0 10px 26px rgba(0, 0, 0, .4); }
+}
+
+  :root[data-theme="dark"] .medal.is-unlocked:not(.is-sealed) {
+    color: #f4f4fa;
+    background-color: #17171f;
+    background-image:
+      radial-gradient(ellipse 70% 45% at 18% 78%, rgba(255, 140, 60, .34), transparent 70%),
+      radial-gradient(ellipse 65% 40% at 85% 62%, rgba(60, 120, 255, .38), transparent 70%),
+      radial-gradient(ellipse 60% 35% at 70% 12%, rgba(255, 90, 190, .32), transparent 70%),
+      radial-gradient(ellipse 60% 35% at 15% 25%, rgba(40, 210, 160, .30), transparent 70%),
+      linear-gradient(135deg, #2c1a3c 0%, #3a2a24 15%, #1c3a2f 30%, #17344a 45%, #2e2458 60%, #3c1d38 75%, #3a3320 90%, #173048 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 0 0 1px rgba(255, 255, 255, .08), 0 10px 26px rgba(0, 0, 0, .4);
+  }
+  @supports (color: color-mix(in srgb, red, blue)) {
+    :root[data-theme="dark"] .medal.is-unlocked:not(.is-sealed) {
+      background-image:
+        radial-gradient(circle at 50% 24%, color-mix(in srgb, var(--c) 26%, transparent), transparent 62%),
+        radial-gradient(ellipse 70% 45% at 18% 78%, rgba(255, 140, 60, .34), transparent 70%),
+        radial-gradient(ellipse 65% 40% at 85% 62%, rgba(60, 120, 255, .38), transparent 70%),
+        radial-gradient(ellipse 60% 35% at 70% 12%, rgba(255, 90, 190, .32), transparent 70%),
+        radial-gradient(ellipse 60% 35% at 15% 25%, rgba(40, 210, 160, .30), transparent 70%),
+        linear-gradient(135deg, #2c1a3c 0%, #3a2a24 15%, #1c3a2f 30%, #17344a 45%, #2e2458 60%, #3c1d38 75%, #3a3320 90%, #173048 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 0 0 1px rgba(255, 255, 255, .08), 0 10px 26px color-mix(in srgb, var(--c) 18%, rgba(0, 0, 0, .4));
+    }
+  }
+  :root[data-theme="dark"] .medal.is-unlocked:not(.is-sealed)::after {
+    background-image:
+      linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .16) 44%, rgba(255, 255, 255, 0) 58%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .4 -.14'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  :root[data-theme="dark"] .medal.is-unlocked:not(.is-sealed) b { color: #f4f4fa; }
+  :root[data-theme="dark"] .medal.is-unlocked:not(.is-sealed) small { color: #b6b6c8; }
+  :root[data-theme="dark"] .medal.is-unlocked:not(.is-sealed) .m-tag.t-c { color: #e4e4f0; background: rgba(255, 255, 255, .12); }
+  :root[data-theme="dark"] .medal.is-unlocked:not(.is-sealed):hover,
+  :root[data-theme="dark"] .medal.rar-rare.is-unlocked:not(.is-sealed):hover,
+  :root[data-theme="dark"] .medal.rar-legendary.is-unlocked:not(.is-sealed):hover {
+    background-color: #17171f;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 0 0 1px rgba(255, 255, 255, .12), 0 16px 34px rgba(0, 0, 0, .5), 0 0 30px rgba(255, 255, 255, .06);
+  }
+  :root[data-theme="dark"] .medal.rar-legendary.is-unlocked:not(.is-sealed) { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 30px rgba(255, 190, 60, .28), 0 10px 26px rgba(0, 0, 0, .4); }
+
+/* ---------- Uniform card size ----------
+   Every achievement card (locked, unlocked, mystery) matches the unlocked Flawless card:
+   same height, and the tag pill sits at the bottom of each card. */
+.medals { grid-auto-rows: 1fr; }
+.medal { min-height: 230px; box-sizing: border-box; }
+.medal > .m-tag { margin-top: auto; }
+.medal > small { margin-bottom: 10px; }
