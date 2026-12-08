@@ -372,7 +372,7 @@
 
   function rHome() {
     return '<div class="dash">' +
-      '<section class="card hero s12"><div><div class="kicker">Featured game</div><div class="hero-title">Neon Vault</div><p class="sub">Three rounds, one vault. You\'re already 60% of the way there.</p>' + bar(60) + '<div class="chips">' + chip('4 min left', '#fff') + chip('+120 XP', '#fff') + chip('2× combo', '#fff') + '</div></div><button class="btn white" type="button" data-act="demo" data-v="Continue Neon Vault" style="--c:var(--blue)">Keep playing</button></section>' +
+      '<section class="card hero s12"><div><div class="kicker">Featured game</div><div class="hero-title">Neon Vault</div><p class="sub">Three rounds, one vault. You\'re already 60% of the way there.</p>' + bar(60) + '<div class="chips">' + chip('4 min left', '#fff') + chip('+120 XP', '#fff') + chip('2× combo', '#fff') + '</div></div><button class="btn white" type="button" data-act="goto" data-v="play" style="--c:var(--blue)">Keep playing</button></section>' +
       '<div class="sec s12">Find something to play</div>' +
       '<div class="s12 tiles">' +
         tile('🎮', 'Play', 'Pick a game and go for a new high score.', '2–5 min', '+ XP', 'var(--pink)', 'Open Play', 'play') +
